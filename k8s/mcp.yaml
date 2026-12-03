@@ -180,7 +180,7 @@ spec:
             - name: MCP_PATH
               value: /mcp
             - name: MCP_ALLOWED_HOSTS
-              value: "mcp-cardforge.britalodev.com,mcp-cardforge.britalodev.com:*,localhost,localhost:*"
+              value: "mcp-cardforge.britalodev.com,mcp-cardforge.britalodev.com:*,localhost,localhost:*,127.0.0.1,127.0.0.1:*"
             - name: MCP_TOKEN
               valueFrom:
                 secretKeyRef:
