@@ -1,0 +1,307 @@
+# Servidor MCP do Card-Forge.
+#
+# O cluster não tem registry de imagens nem Docker local, então o código vai
+# num Secret (tarball base64 — ConfigMap não aceita chaves com "/") e as
+# dependências são instaladas por um initContainer.
+#
+# Sobre o Java: a engine (jar-with-dependencies) foi compilada com JDK 17 e
+# precisa de um JRE. A imagem do cluster (python:3.12-slim-bookworm) não tem
+# Java, e não dá para "copiar o /usr/lib/jvm" de um container para outro: as
+# libs do fontconfig/freetype carregadas em runtime não batem. A saída é
+# instalar o JDK DEBORA no container principal (o cluster tem internet) —
+# os .deb ficam em cache no PVC, então um restart é rápido.
+#
+# No caminho Docker (docker/Dockerfile) o JDK vem assado na imagem e não há
+# esse passo.
+#
+# A engine do Card-Forge (287 MB compactados, ~420 MB extraídos) e o
+# forge-bridge.jar (compilado contra a engine, que é GPL) são baixados por um
+# initContainer e guardados num PVC.
+#
+# Uma única réplica de propósito: a engine é pesada (JVM com -Xmx2g) e o
+# bridge Java guarda estado em arquivo.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: card-forge-mcp
+  namespace: cardforge
+  labels:
+    app: card-forge-mcp
+spec:
+  replicas: 1
+  strategy:
+    # Recreate: o PVC é ReadWriteOnce (local-path, amarrado a um nó), então o
+    # pod antigo precisa ser desmontado antes do novo subir.
+    type: Recreate
+  selector:
+    matchLabels:
+      app: card-forge-mcp
+  template:
+    metadata:
+      labels:
+        app: card-forge-mcp
+      annotations:
+        # Atualizado pelo scripts/deploy.ps1 com o sha256 do tarball do código:
+        # é o que faz o pod reiniciar quando o código muda (o Secret sozinho
+        # não reinicia nada).
+        checksum/source: "0"
+    spec:
+      initContainers:
+        # 1) dependências Python + código
+        - name: install
+          image: python:3.12-slim-bookworm
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -e
+              # O emptyDir sobrevive a reinícios do container: só instala uma vez.
+              if [ ! -x /opt/venv/bin/python ]; then
+                python -m venv /opt/venv
+                /opt/venv/bin/pip install --no-cache-dir \
+                  "fastmcp>=4.0" "httpx>=0.27"
+              fi
+              # O código vem num tarball (o Secret não aceita chaves com "/").
+              base64 -d /srctar/src.b64 > /tmp/src.tar.gz
+              mkdir -p /opt/app
+              tar -xzf /tmp/src.tar.gz -C /opt/app
+              test -f /opt/app/card_forge_mcp/__init__.py
+              test -f /opt/app/card_forge_mcp/server.py
+              /opt/venv/bin/python -c "import fastmcp, httpx; print('deps ok')"
+              echo "instalado"
+          volumeMounts:
+            - name: deps
+              mountPath: /opt
+            - name: srctar
+              mountPath: /srctar
+              readOnly: true
+            - name: pipcache
+              mountPath: /root/.cache/pip
+        # 2) cache dos .deb do JDK
+        #
+        # Baixa uma vez só; o container principal instala a partir desse cache
+        # (e cai no dpkg -i se o cluster estiver sem internet no boot).
+        - name: jre-cache
+          image: python:3.12-slim-bookworm
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -e
+              mkdir -p /forge/apt/partial
+              apt-get update -qq
+              apt-get install -y -qq --no-install-recommends --download-only \
+                -o Dir::Cache::archives=/forge/apt \
+                openjdk-17-jdk-headless fonts-dejavu-core fontconfig
+              echo "--- .deb em cache ---"
+              ls /forge/apt/*.deb | wc -l
+              du -sh /forge/apt
+          volumeMounts:
+            - name: data
+              mountPath: /forge
+        # 3) engine + bridge
+        #
+        # A engine vem do release do Card-Forge e é extraída no PVC. O bridge
+        # Java vem de um release separado (ele linka a engine, que é GPL).
+        # Se o bridge falhar, o pod MESMO sobe: o MCP cai para o modo CLI
+        # (`java -jar forge.jar sim`), que é mais lento mas funciona.
+        - name: engine
+          image: python:3.12-slim-bookworm
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -e
+              export PYTHONPATH=/opt/app
+              /opt/venv/bin/python - <<'PY'
+              from card_forge_mcp.bridge import Bridge
+              from card_forge_mcp.config import Settings
+              from card_forge_mcp.installer import ensure_installed
+
+              cfg = Settings()
+              info = ensure_installed(cfg)
+              print("engine pronta:", info.install_dir)
+
+              try:
+                  jar = Bridge(cfg).ensure_jar()
+                  print("bridge pronto:", jar)
+              except Exception as exc:
+                  print("bridge indisponivel (o MCP usa o modo CLI):", exc)
+              PY
+              # O pod principal roda como root e escreve o bridge-state.json
+              # no home do Card-Forge.
+              chmod -R a+rwX /forge
+              echo "engine ok"
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: CARDFORGE_HOME
+              value: /forge
+            - name: CARDFORGE_VERSION
+              value: "2.0.16"
+            - name: CARDFORGE_DOWNLOAD_TIMEOUT_S
+              value: "1800"
+            - name: CARDFORGE_BRIDGE_JAR_URL
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.1.0/forge-bridge.jar
+          volumeMounts:
+            - name: deps
+              mountPath: /opt
+            - name: data
+              mountPath: /forge
+      containers:
+        - name: mcp
+          image: python:3.12-slim-bookworm
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -e
+              # A engine precisa de um JRE 17. A imagem do cluster não tem
+              # Java, então ele é instalado aqui — a partir do cache de .deb
+              # que o initContainer deixou no PVC.
+              if ! command -v java >/dev/null 2>&1; then
+                echo "instalando o JDK 17 (cache em /forge/apt)"
+                apt-get update -qq || true
+                apt-get install -y -qq --no-install-recommends \
+                  -o Dir::Cache::archives=/forge/apt \
+                  openjdk-17-jdk-headless fonts-dejavu-core fontconfig \
+                  || dpkg -i /forge/apt/*.deb
+                rm -rf /var/lib/apt/lists/*
+              fi
+              java -version
+              exec /opt/venv/bin/python -m card_forge_mcp.server
+          env:
+            - name: PYTHONPATH
+              value: /opt/app
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: MCP_TRANSPORT
+              value: http
+            - name: MCP_HOST
+              value: 0.0.0.0
+            - name: MCP_PORT
+              value: "8000"
+            - name: MCP_PATH
+              value: /mcp
+            - name: MCP_ALLOWED_HOSTS
+              value: "mcp-cardforge.britalodev.com,mcp-cardforge.britalodev.com:*,localhost,localhost:*"
+            - name: MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: card-forge-mcp
+                  key: token
+            - name: CARDFORGE_HOME
+              value: /forge
+            - name: CARDFORGE_VERSION
+              value: "2.0.16"
+            - name: CARDFORGE_JAVA
+              value: /usr/bin/java
+            - name: CARDFORGE_JAVA_OPTS
+              value: "-Xmx2g"
+            - name: CARDFORGE_JAVA_HEADLESS
+              value: "true"
+            - name: CARDFORGE_BRIDGE_JAR_URL
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.1.0/forge-bridge.jar
+            - name: LOG_LEVEL
+              value: info
+          ports:
+            - name: http
+              containerPort: 8000
+          volumeMounts:
+            - name: deps
+              mountPath: /opt
+            - name: data
+              mountPath: /forge
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            timeoutSeconds: 10
+      volumes:
+        - name: deps
+          emptyDir: {}
+        - name: srctar
+          secret:
+            secretName: card-forge-mcp-src
+            items:
+              - key: src.b64
+                path: src.b64
+        - name: pipcache
+          emptyDir: {}
+        # A engine (~420 MB) + o cache de .deb (~200 MB) moram aqui.
+        - name: data
+          persistentVolumeClaim:
+            claimName: card-forge-data
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: card-forge-data
+  namespace: cardforge
+  labels:
+    app: card-forge-mcp
+spec:
+  accessModes:
+    # ReadWriteOnce: o Deployment usa strategy Recreate, então o volume é
+    # desmontado antes do pod novo subir (sem conflito de montagem).
+    - ReadWriteOnce
+  resources:
+    requests:
+      # Engine extraída (~420 MB) + tarball (287 MB) + cache de .deb (~200 MB).
+      storage: 4Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: card-forge-mcp
+  namespace: cardforge
+  labels:
+    app: card-forge-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: card-forge-mcp
+  ports:
+    # Porta 80 por convenção do cluster (mesmo padrão dos outros apps, para
+    # o Ingress poder referenciar `port: {number: 80}`).
+    - name: http
+      port: 80
+      targetPort: http
+---
+# Mesmo padrão dos outros apps do cluster (Traefik, porta 80).
+#
+# ⚠️  O registro DNS `mcp-cardforge.britalodev.com` precisa apontar para o IP
+#     do Traefik (no Cloudflare, um registro CNAME/A para o IP do cluster).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: card-forge-mcp
+  namespace: cardforge
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: mcp-cardforge.britalodev.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: card-forge-mcp
+                port:
+                  number: 80

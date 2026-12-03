@@ -1,0 +1,30 @@
+[
+  {
+    "pasta": "Alela, Artful Provocateur - Four Color WUBG Commander 10",
+    "nova_pasta": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+    "total99": 6.85,
+    "cmd": 2.0,
+    "basics": 32
+  },
+  {
+    "pasta": "Teneb, the Harvester - Four Color WBRG Commander 10",
+    "nova_pasta": "Teneb, the Harvester - Three Color WBG Commander 10",
+    "total99": 7.9,
+    "cmd": 0.7,
+    "basics": 32
+  },
+  {
+    "pasta": "Clara Oswald - Colorless Commander 10",
+    "nova_pasta": null,
+    "total99": 4.9,
+    "cmd": 3.75,
+    "basics": 36
+  },
+  {
+    "pasta": "Mishra, Eminent One - Grixis Commander 10",
+    "nova_pasta": null,
+    "total99": 8.41,
+    "cmd": 0.8,
+    "basics": 33
+  }
+]

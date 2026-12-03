@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "card-forge-mcp"
+version = "0.1.0"
+description = "MCP para a engine de regras Card-Forge (Forge MTG): simula partidas, checa legalidade e expõe os scripts de carta"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "fastmcp>=4.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+card-forge-mcp = "card_forge_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/card_forge_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

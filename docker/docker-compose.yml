@@ -1,0 +1,51 @@
+# ------------------------------------------------------------------ COMPOSE
+# Sobe o servidor MCP do Card-Forge.
+#
+#   docker compose -f docker/docker-compose.yml up -d
+#   docker compose -f docker/docker-compose.yml logs -f card-forge
+#
+# O endpoint MCP fica em http://localhost:8000/mcp
+#
+# ⚠️  O token precisa ser o mesmo dos dois lados. Copie .env.example para .env
+#     e troque MCP_TOKEN antes de subir.
+#
+# ⚠️  A engine (287 MB) é baixada no primeiro start: conte ~5 minutos.
+
+services:
+  card-forge:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: card-forge-mcp
+    restart: unless-stopped
+    environment:
+      MCP_TOKEN: ${MCP_TOKEN:?defina MCP_TOKEN no .env}
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8000"
+      MCP_PATH: /mcp
+      MCP_ALLOWED_HOSTS: "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
+      CARDFORGE_HOME: /forge
+      CARDFORGE_VERSION: "2.0.16"
+      CARDFORGE_JAVA: /usr/bin/java
+      CARDFORGE_JAVA_OPTS: "-Xmx2g"
+      CARDFORGE_JAVA_HEADLESS: "true"
+      # O bridge é compilado contra a engine (GPL): vem de um release separado.
+      CARDFORGE_BRIDGE_JAR_URL: ${CARDFORGE_BRIDGE_JAR_URL:-}
+      # Desligado: o download é de 287 MB e o cluster tem o initContainer para isso.
+      CARDFORGE_AUTOINSTALL: "1"
+      LOG_LEVEL: info
+    ports:
+      - "8000:8000"
+    volumes:
+      # A engine (~420 MB extraída) + o bridge.jar.
+      - cardforge-data:/forge
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  cardforge-data:

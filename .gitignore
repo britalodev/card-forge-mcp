@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Instalacao local da engine (o dado e' baixado, nunca versionado).
+/data/
+*.jar
+*.tar.bz2
+
+# Resultados de auditoria/mesa: sao gerados pelos scripts, mas ficam
+# versionados (sao pequenos e registram o resultado das simulacoes).
+
+# token do MCP
+.mcp-token
+card-forge-mcp-src.tar.gz
+card-forge-mcp-src.tar.gz.b64

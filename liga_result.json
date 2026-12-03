@@ -1,0 +1,967 @@
+{
+  "tabela": [
+    {
+      "deck": "Disa the Restless - Jund Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 23.5
+    },
+    {
+      "deck": "Firja, Judge of Valor - Orzhov Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 27.2
+    },
+    {
+      "deck": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 28.2
+    },
+    {
+      "deck": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 28.8
+    },
+    {
+      "deck": "Oona, Queen of the Fae - Dimir Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 23.0
+    },
+    {
+      "deck": "Power Pack - Four Color WURG Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 25.8
+    },
+    {
+      "deck": "Samut, the Driving Force - Naya Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 27.0
+    },
+    {
+      "deck": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "vitorias": 5,
+      "derrotas": 1,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 83.3,
+      "turnos_medios": 22.0
+    },
+    {
+      "deck": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "vitorias": 4,
+      "derrotas": 2,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 66.7,
+      "turnos_medios": 30.3
+    },
+    {
+      "deck": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "vitorias": 4,
+      "derrotas": 2,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 66.7,
+      "turnos_medios": 25.7
+    },
+    {
+      "deck": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "vitorias": 4,
+      "derrotas": 2,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 66.7,
+      "turnos_medios": 21.0
+    },
+    {
+      "deck": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "vitorias": 4,
+      "derrotas": 2,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 66.7,
+      "turnos_medios": 19.7
+    },
+    {
+      "deck": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 23.7
+    },
+    {
+      "deck": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 23.5
+    },
+    {
+      "deck": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 20.8
+    },
+    {
+      "deck": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 25.7
+    },
+    {
+      "deck": "Sarkhan the Masterless - Mono Red Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 20.7
+    },
+    {
+      "deck": "Sin, Spira's Punishment - Sultai Commander 10",
+      "vitorias": 3,
+      "derrotas": 3,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 50.0,
+      "turnos_medios": 23.2
+    },
+    {
+      "deck": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 28.8
+    },
+    {
+      "deck": "Dina, Soul Steeper - Golgari Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 29.2
+    },
+    {
+      "deck": "Mishra, Eminent One - Grixis Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 22.3
+    },
+    {
+      "deck": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 22.5
+    },
+    {
+      "deck": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 20.7
+    },
+    {
+      "deck": "Omnath, Locus of the Roil - Temur Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 28.8
+    },
+    {
+      "deck": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 19.5
+    },
+    {
+      "deck": "Thalia, the Survivor - Mono White Commander 10",
+      "vitorias": 2,
+      "derrotas": 4,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 33.3,
+      "turnos_medios": 33.0
+    },
+    {
+      "deck": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 26.5
+    },
+    {
+      "deck": "Clara Oswald - Colorless Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 32.0
+    },
+    {
+      "deck": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 28.3
+    },
+    {
+      "deck": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 20.8
+    },
+    {
+      "deck": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 34.0
+    },
+    {
+      "deck": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "vitorias": 1,
+      "derrotas": 5,
+      "empates": 0,
+      "jogos": 6,
+      "win_rate": 16.7,
+      "turnos_medios": 21.2
+    }
+  ],
+  "confrontos": [
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 32,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Firja, Judge of Valor - Orzhov Commander 10",
+      "vencedor": "Ai(2)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Omnath, Locus of the Roil - Temur Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 41,
+      "resultado": "win"
+    },
+    {
+      "a": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "b": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "vencedor": "Ai(2)-Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "turnos": 41,
+      "resultado": "win"
+    },
+    {
+      "a": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "b": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "vencedor": "Ai(1)-Anafenza, the Foremost - Three Color WBG Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "b": "Oona, Queen of the Fae - Dimir Commander 10",
+      "vencedor": "Ai(2)-Oona, Queen of the Fae - Dimir Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "b": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "vencedor": "Ai(2)-Cadira, Caller of the Small - Selesnya Commander 10",
+      "turnos": 35,
+      "resultado": "win"
+    },
+    {
+      "a": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "b": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "vencedor": "Ai(2)-Kykar, Zephyr Awakener - Azorius Commander 10",
+      "turnos": 34,
+      "resultado": "win"
+    },
+    {
+      "a": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "b": "Power Pack - Four Color WURG Commander 10",
+      "vencedor": "Ai(2)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "b": "Clara Oswald - Colorless Commander 10",
+      "vencedor": "Ai(1)-Cadira, Caller of the Small - Selesnya Commander 10",
+      "turnos": 35,
+      "resultado": "win"
+    },
+    {
+      "a": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "b": "Mishra, Eminent One - Grixis Commander 10",
+      "vencedor": "Ai(1)-Cadira, Caller of the Small - Selesnya Commander 10",
+      "turnos": 15,
+      "resultado": "win"
+    },
+    {
+      "a": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "b": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "vencedor": "Ai(2)-Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Clara Oswald - Colorless Commander 10",
+      "b": "Dina, Soul Steeper - Golgari Commander 10",
+      "vencedor": "Ai(1)-Clara Oswald - Colorless Commander 10",
+      "turnos": 32,
+      "resultado": "win"
+    },
+    {
+      "a": "Clara Oswald - Colorless Commander 10",
+      "b": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "vencedor": "Ai(2)-Mizzix of the Izmagnus - Izzet Commander 10",
+      "turnos": 34,
+      "resultado": "win"
+    },
+    {
+      "a": "Clara Oswald - Colorless Commander 10",
+      "b": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "vencedor": "Ai(2)-Renata, Called to the Hunt - Mono Green Commander 10",
+      "turnos": 30,
+      "resultado": "win"
+    },
+    {
+      "a": "Dina, Soul Steeper - Golgari Commander 10",
+      "b": "Disa the Restless - Jund Commander 10",
+      "vencedor": "Ai(2)-Disa the Restless - Jund Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Dina, Soul Steeper - Golgari Commander 10",
+      "b": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "vencedor": "Ai(2)-Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Dina, Soul Steeper - Golgari Commander 10",
+      "b": "Samut, the Driving Force - Naya Commander 10",
+      "vencedor": "Ai(1)-Dina, Soul Steeper - Golgari Commander 10",
+      "turnos": 29,
+      "resultado": "win"
+    },
+    {
+      "a": "Disa the Restless - Jund Commander 10",
+      "b": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "vencedor": "Ai(1)-Disa the Restless - Jund Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Disa the Restless - Jund Commander 10",
+      "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "vencedor": "Ai(1)-Disa the Restless - Jund Commander 10",
+      "turnos": 27,
+      "resultado": "win"
+    },
+    {
+      "a": "Disa the Restless - Jund Commander 10",
+      "b": "Sarkhan the Masterless - Mono Red Commander 10",
+      "vencedor": "Ai(2)-Sarkhan the Masterless - Mono Red Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "b": "Firja, Judge of Valor - Orzhov Commander 10",
+      "vencedor": "Ai(2)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "b": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "vencedor": "Ai(1)-Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "b": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "vencedor": "Ai(1)-Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Firja, Judge of Valor - Orzhov Commander 10",
+      "b": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "vencedor": "Ai(1)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 41,
+      "resultado": "win"
+    },
+    {
+      "a": "Firja, Judge of Valor - Orzhov Commander 10",
+      "b": "Omnath, Locus of the Roil - Temur Commander 10",
+      "vencedor": "Ai(1)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 38,
+      "resultado": "win"
+    },
+    {
+      "a": "Firja, Judge of Valor - Orzhov Commander 10",
+      "b": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "vencedor": "Ai(2)-Sidar Jabari of Zhalfir - Esper Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "b": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "vencedor": "Ai(2)-Kykar, Zephyr Awakener - Azorius Commander 10",
+      "turnos": 38,
+      "resultado": "win"
+    },
+    {
+      "a": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "b": "Oona, Queen of the Fae - Dimir Commander 10",
+      "vencedor": "Ai(1)-Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "turnos": 26,
+      "resultado": "win"
+    },
+    {
+      "a": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "b": "Sin, Spira's Punishment - Sultai Commander 10",
+      "vencedor": "Ai(2)-Sin, Spira's Punishment - Sultai Commander 10",
+      "turnos": 26,
+      "resultado": "win"
+    },
+    {
+      "a": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "b": "Mishra, Eminent One - Grixis Commander 10",
+      "vencedor": "Ai(1)-Kykar, Zephyr Awakener - Azorius Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "b": "Power Pack - Four Color WURG Commander 10",
+      "vencedor": "Ai(2)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 31,
+      "resultado": "win"
+    },
+    {
+      "a": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "b": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "vencedor": "Ai(1)-Kykar, Zephyr Awakener - Azorius Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Mishra, Eminent One - Grixis Commander 10",
+      "b": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "vencedor": "Ai(1)-Mishra, Eminent One - Grixis Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Mishra, Eminent One - Grixis Commander 10",
+      "b": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "vencedor": "Ai(2)-Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Mishra, Eminent One - Grixis Commander 10",
+      "b": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Mishra, Eminent One - Grixis Commander 10",
+      "turnos": 34,
+      "resultado": "win"
+    },
+    {
+      "a": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "b": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "vencedor": "Ai(1)-Mizzix of the Izmagnus - Izzet Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "b": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "vencedor": "Ai(1)-Mizzix of the Izmagnus - Izzet Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "b": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "vencedor": "Ai(2)-Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "turnos": 26,
+      "resultado": "win"
+    },
+    {
+      "a": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "vencedor": "Ai(2)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "b": "Samut, the Driving Force - Naya Commander 10",
+      "vencedor": "Ai(2)-Samut, the Driving Force - Naya Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "b": "Thalia, the Survivor - Mono White Commander 10",
+      "vencedor": "Ai(2)-Thalia, the Survivor - Mono White Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "b": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "vencedor": "Ai(1)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 37,
+      "resultado": "win"
+    },
+    {
+      "a": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "b": "Sarkhan the Masterless - Mono Red Commander 10",
+      "vencedor": "Ai(1)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 16,
+      "resultado": "win"
+    },
+    {
+      "a": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "b": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "vencedor": "Ai(1)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 45,
+      "resultado": "win"
+    },
+    {
+      "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "b": "Omnath, Locus of the Roil - Temur Commander 10",
+      "vencedor": "Ai(2)-Omnath, Locus of the Roil - Temur Commander 10",
+      "turnos": 18,
+      "resultado": "win"
+    },
+    {
+      "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "b": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "vencedor": "Ai(2)-Sengir, the Dark Baron - Mono Black Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "vencedor": "Ai(1)-Obosh, the Preypiercer - Rakdos Commander 10",
+      "turnos": 13,
+      "resultado": "win"
+    },
+    {
+      "a": "Omnath, Locus of the Roil - Temur Commander 10",
+      "b": "Oona, Queen of the Fae - Dimir Commander 10",
+      "vencedor": "Ai(2)-Oona, Queen of the Fae - Dimir Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Omnath, Locus of the Roil - Temur Commander 10",
+      "b": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "vencedor": "Ai(2)-Sidar Jabari of Zhalfir - Esper Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Omnath, Locus of the Roil - Temur Commander 10",
+      "b": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "vencedor": "Ai(1)-Omnath, Locus of the Roil - Temur Commander 10",
+      "turnos": 38,
+      "resultado": "win"
+    },
+    {
+      "a": "Oona, Queen of the Fae - Dimir Commander 10",
+      "b": "Power Pack - Four Color WURG Commander 10",
+      "vencedor": "Ai(1)-Oona, Queen of the Fae - Dimir Commander 10",
+      "turnos": 36,
+      "resultado": "win"
+    },
+    {
+      "a": "Oona, Queen of the Fae - Dimir Commander 10",
+      "b": "Sin, Spira's Punishment - Sultai Commander 10",
+      "vencedor": "Ai(1)-Oona, Queen of the Fae - Dimir Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Oona, Queen of the Fae - Dimir Commander 10",
+      "b": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Oona, Queen of the Fae - Dimir Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Power Pack - Four Color WURG Commander 10",
+      "b": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "vencedor": "Ai(1)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Power Pack - Four Color WURG Commander 10",
+      "b": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "vencedor": "Ai(1)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Power Pack - Four Color WURG Commander 10",
+      "b": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "vencedor": "Ai(1)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "b": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "vencedor": "Ai(1)-Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "b": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "vencedor": "Ai(2)-Teneb, the Harvester - Three Color WBG Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "b": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "vencedor": "Ai(2)-Cadira, Caller of the Small - Selesnya Commander 10",
+      "turnos": 31,
+      "resultado": "win"
+    },
+    {
+      "a": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "b": "Samut, the Driving Force - Naya Commander 10",
+      "vencedor": "Ai(2)-Samut, the Driving Force - Naya Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "b": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "vencedor": "Ai(1)-Renata, Called to the Hunt - Mono Green Commander 10",
+      "turnos": 16,
+      "resultado": "win"
+    },
+    {
+      "a": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "b": "Clara Oswald - Colorless Commander 10",
+      "vencedor": "Ai(1)-Renata, Called to the Hunt - Mono Green Commander 10",
+      "turnos": 43,
+      "resultado": "win"
+    },
+    {
+      "a": "Samut, the Driving Force - Naya Commander 10",
+      "b": "Sarkhan the Masterless - Mono Red Commander 10",
+      "vencedor": "Ai(1)-Samut, the Driving Force - Naya Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Samut, the Driving Force - Naya Commander 10",
+      "b": "Thalia, the Survivor - Mono White Commander 10",
+      "vencedor": "Ai(1)-Samut, the Driving Force - Naya Commander 10",
+      "turnos": 36,
+      "resultado": "win"
+    },
+    {
+      "a": "Samut, the Driving Force - Naya Commander 10",
+      "b": "Dina, Soul Steeper - Golgari Commander 10",
+      "vencedor": "Ai(1)-Samut, the Driving Force - Naya Commander 10",
+      "turnos": 35,
+      "resultado": "win"
+    },
+    {
+      "a": "Sarkhan the Masterless - Mono Red Commander 10",
+      "b": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "vencedor": "Ai(1)-Sarkhan the Masterless - Mono Red Commander 10",
+      "turnos": 16,
+      "resultado": "win"
+    },
+    {
+      "a": "Sarkhan the Masterless - Mono Red Commander 10",
+      "b": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "vencedor": "Ai(1)-Sarkhan the Masterless - Mono Red Commander 10",
+      "turnos": 35,
+      "resultado": "win"
+    },
+    {
+      "a": "Sarkhan the Masterless - Mono Red Commander 10",
+      "b": "Disa the Restless - Jund Commander 10",
+      "vencedor": "Ai(2)-Disa the Restless - Jund Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "b": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "vencedor": "Ai(2)-Sidar Jabari of Zhalfir - Esper Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "vencedor": "Ai(1)-Sengir, the Dark Baron - Mono Black Commander 10",
+      "turnos": 16,
+      "resultado": "win"
+    },
+    {
+      "a": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "b": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "vencedor": "Ai(2)-Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "turnos": 26,
+      "resultado": "win"
+    },
+    {
+      "a": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "b": "Sin, Spira's Punishment - Sultai Commander 10",
+      "vencedor": "Ai(1)-Sidar Jabari of Zhalfir - Esper Commander 10",
+      "turnos": 16,
+      "resultado": "win"
+    },
+    {
+      "a": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "b": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "vencedor": "Ai(2)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 30,
+      "resultado": "win"
+    },
+    {
+      "a": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "b": "Firja, Judge of Valor - Orzhov Commander 10",
+      "vencedor": "Ai(2)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Sin, Spira's Punishment - Sultai Commander 10",
+      "b": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "vencedor": "Ai(2)-Tazri, Stalwart Survivor - Five Color Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Sin, Spira's Punishment - Sultai Commander 10",
+      "b": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Sin, Spira's Punishment - Sultai Commander 10",
+      "turnos": 33,
+      "resultado": "win"
+    },
+    {
+      "a": "Sin, Spira's Punishment - Sultai Commander 10",
+      "b": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "vencedor": "Ai(1)-Sin, Spira's Punishment - Sultai Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "b": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "vencedor": "Ai(2)-Teneb, the Harvester - Three Color WBG Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "b": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "vencedor": "Ai(2)-Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "turnos": 17,
+      "resultado": "win"
+    },
+    {
+      "a": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "b": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "vencedor": "Ai(2)-Kykar, Zephyr Awakener - Azorius Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "b": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "vencedor": "Ai(1)-Teneb, the Harvester - Three Color WBG Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "b": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "vencedor": "Ai(1)-Teneb, the Harvester - Three Color WBG Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "b": "Mishra, Eminent One - Grixis Commander 10",
+      "vencedor": "Ai(1)-Teneb, the Harvester - Three Color WBG Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "b": "Thalia, the Survivor - Mono White Commander 10",
+      "vencedor": "Ai(1)-Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "b": "Clara Oswald - Colorless Commander 10",
+      "vencedor": "Ai(1)-Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "turnos": 18,
+      "resultado": "win"
+    },
+    {
+      "a": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "b": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "vencedor": "Ai(1)-Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Thalia, the Survivor - Mono White Commander 10",
+      "b": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "vencedor": "Ai(1)-Thalia, the Survivor - Mono White Commander 10",
+      "turnos": 45,
+      "resultado": "win"
+    },
+    {
+      "a": "Thalia, the Survivor - Mono White Commander 10",
+      "b": "Dina, Soul Steeper - Golgari Commander 10",
+      "vencedor": "Ai(2)-Dina, Soul Steeper - Golgari Commander 10",
+      "turnos": 43,
+      "resultado": "win"
+    },
+    {
+      "a": "Thalia, the Survivor - Mono White Commander 10",
+      "b": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "vencedor": "Ai(2)-Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "turnos": 29,
+      "resultado": "win"
+    },
+    {
+      "a": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "vencedor": "Ai(1)-Tocasia, Dig Site Mentor - Bant Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "b": "Disa the Restless - Jund Commander 10",
+      "vencedor": "Ai(2)-Disa the Restless - Jund Commander 10",
+      "turnos": 35,
+      "resultado": "win"
+    },
+    {
+      "a": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "vencedor": "Ai(2)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "b": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "vencedor": "Ai(2)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "b": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "vencedor": "Ai(1)-Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "turnos": 38,
+      "resultado": "win"
+    },
+    {
+      "a": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "b": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "vencedor": "Ai(2)-Obosh, the Preypiercer - Rakdos Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    }
+  ],
+  "elapsed_s": 321.8
+}

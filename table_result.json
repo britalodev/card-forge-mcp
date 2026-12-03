@@ -1,0 +1,132 @@
+{
+  "legalidade": [
+    {
+      "commander": "Obosh, the Preypiercer",
+      "cards": 100,
+      "legal": true,
+      "problems": [],
+      "missing": [],
+      "engine_legal": true
+    },
+    {
+      "commander": "Anafenza, the Foremost",
+      "cards": 100,
+      "legal": true,
+      "problems": [],
+      "missing": [],
+      "engine_legal": true
+    },
+    {
+      "commander": "Narset, Jeskai Waymaster",
+      "cards": 100,
+      "legal": true,
+      "problems": [],
+      "missing": [],
+      "engine_legal": true
+    },
+    {
+      "commander": "Yidris, Maelstrom Wielder",
+      "cards": 100,
+      "legal": true,
+      "problems": [],
+      "missing": [],
+      "engine_legal": true
+    }
+  ],
+  "resultado": {
+    "ok": true,
+    "format": "Commander",
+    "games_per_pair": 5,
+    "total_games": 60,
+    "standings": [
+      {
+        "deck": "Obosh, the Preypiercer - Rakdos Commander 10",
+        "commander": "Obosh, the Preypiercer",
+        "wins": 10,
+        "losses": 5,
+        "draws": 0,
+        "games": 15,
+        "win_rate": 66.7,
+        "avg_turns": 23.7
+      },
+      {
+        "deck": "Anafenza, the Foremost - Abzan Commander 10",
+        "commander": "Anafenza, the Foremost",
+        "wins": 7,
+        "losses": 8,
+        "draws": 0,
+        "games": 15,
+        "win_rate": 46.7,
+        "avg_turns": 25.0
+      },
+      {
+        "deck": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+        "commander": "Yidris, Maelstrom Wielder",
+        "wins": 7,
+        "losses": 8,
+        "draws": 0,
+        "games": 15,
+        "win_rate": 46.7,
+        "avg_turns": 22.9
+      },
+      {
+        "deck": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+        "commander": "Narset, Jeskai Waymaster",
+        "wins": 6,
+        "losses": 9,
+        "draws": 0,
+        "games": 15,
+        "win_rate": 40.0,
+        "avg_turns": 22.5
+      }
+    ],
+    "head_to_head": [
+      {
+        "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+        "b": "Anafenza, the Foremost - Abzan Commander 10",
+        "a_wins": 3,
+        "b_wins": 2,
+        "games": 5
+      },
+      {
+        "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+        "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+        "a_wins": 3,
+        "b_wins": 2,
+        "games": 5
+      },
+      {
+        "a": "Obosh, the Preypiercer - Rakdos Commander 10",
+        "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+        "a_wins": 4,
+        "b_wins": 1,
+        "games": 5
+      },
+      {
+        "a": "Anafenza, the Foremost - Abzan Commander 10",
+        "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+        "a_wins": 4,
+        "b_wins": 1,
+        "games": 5
+      },
+      {
+        "a": "Anafenza, the Foremost - Abzan Commander 10",
+        "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+        "a_wins": 1,
+        "b_wins": 4,
+        "games": 5
+      },
+      {
+        "a": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+        "b": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+        "a_wins": 3,
+        "b_wins": 2,
+        "games": 5
+      }
+    ],
+    "elapsed_s": 193.95,
+    "warnings": [
+      "Win rate medido pela IA heurística do Forge: boa com Aggro/midrange, fraca com control, ruim com combo (docs/AI.md da engine). Não é previsão de resultado contra humano."
+    ]
+  }
+}

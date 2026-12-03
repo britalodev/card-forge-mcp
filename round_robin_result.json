@@ -1,0 +1,215 @@
+{
+  "confrontos": [
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "vencedor": "Ai(2)-Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 37,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Clara Oswald - Colorless Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 31,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Dina, Soul Steeper - Golgari Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 27,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Disa the Restless - Jund Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "vencedor": "Ai(2)-Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "turnos": 41,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Firja, Judge of Valor - Orzhov Commander 10",
+      "vencedor": "Ai(2)-Firja, Judge of Valor - Orzhov Commander 10",
+      "turnos": 30,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 28,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 32,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Mishra, Eminent One - Grixis Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "vencedor": "Ai(2)-Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "turnos": 19,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "vencedor": "Ai(2)-Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "turnos": 23,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 21,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Omnath, Locus of the Roil - Temur Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 41,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Oona, Queen of the Fae - Dimir Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Power Pack - Four Color WURG Commander 10",
+      "vencedor": "Ai(2)-Power Pack - Four Color WURG Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "vencedor": "Ai(2)-Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "turnos": 32,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Samut, the Driving Force - Naya Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Sarkhan the Masterless - Mono Red Commander 10",
+      "vencedor": "Ai(2)-Sarkhan the Masterless - Mono Red Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 32,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "vencedor": "Ai(2)-Sidar Jabari of Zhalfir - Esper Commander 10",
+      "turnos": 22,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Sin, Spira's Punishment - Sultai Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 18,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 25,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "vencedor": "Ai(2)-Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "turnos": 24,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Thalia, the Survivor - Mono White Commander 10",
+      "vencedor": "Ai(2)-Thalia, the Survivor - Mono White Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    },
+    {
+      "a": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "b": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "vencedor": "Ai(1)-Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "turnos": 20,
+      "resultado": "win"
+    }
+  ],
+  "elapsed_s": 162.7
+}
