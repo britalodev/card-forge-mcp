@@ -91,15 +91,43 @@ class Bridge:
             part.unlink(missing_ok=True)
             raise BridgeError(f"não consegui baixar o bridge: {exc}") from exc
         part.replace(dest)
+        # Guarda a URL de origem: no proximo boot, se a versao fixada mudar,
+        # o jar em cache e re-baixado (o container usa um PVC persistente).
+        try:
+            self._source_file().write_text(url, encoding="utf-8")
+        except OSError:
+            pass
         log.info("bridge baixado: %s (%d bytes)", dest, dest.stat().st_size)
         return dest
 
     def ensure_jar(self) -> Path:
-        """Garante que o jar existe (baixa se preciso) e devolve o caminho."""
+        """Garante que o jar existe e corresponde a URL fixada.
+
+        O container guarda o jar em ``<home>/bridge/``, que vive num PVC: sem
+        esta checagem, trocar a versao fixada em ``CARDFORGE_BRIDGE_JAR_URL``
+        nao trocava o jar -- o container continuava com a versao antiga em
+        cache. Guardamos a URL de origem ao lado do jar e re-baixamos quando
+        ela muda.
+        """
         jar = self.jar_path()
-        if jar is not None:
-            return jar
-        return self.download_jar()
+        if jar is None:
+            return self.download_jar()
+        url = self.cfg.bridge_jar_url
+        if url and self._jar_source() != url:
+            log.info("bridge: URL mudou (%s -> %s); re-baixando", self._jar_source(), url)
+            return self.download_jar()
+        return jar
+
+    #: Arquivo que guarda a URL de origem do jar baixado.
+    def _source_file(self) -> Path:
+        return self.cfg.home / "bridge" / "forge-bridge.jar.source"
+
+    def _jar_source(self) -> str:
+        """URL de origem do jar em cache (vazio se desconhecida)."""
+        try:
+            return self._source_file().read_text(encoding="utf-8").strip()
+        except OSError:
+            return ""
 
     def _read_state(self) -> dict | None:
         if not self.state_path.is_file():
