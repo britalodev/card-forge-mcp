@@ -352,12 +352,18 @@ def resolve_deck(spec: str, default_name: str = "Deck") -> Deck:
         raise ValueError("deck vazio")
 
     path = Path(raw)
-    if path.is_dir():
-        return load_deck_folder(path)
-    if path.is_file():
-        if path.suffix.lower() == ".dck":
-            return Deck.from_dck(path)
-        return Deck.from_file(path, name=path.parent.name if path.parent.name else path.stem)
+    try:
+        if path.is_dir():
+            return load_deck_folder(path)
+        if path.is_file():
+            if path.suffix.lower() == ".dck":
+                return Deck.from_dck(path)
+            return Deck.from_file(path, name=path.parent.name if path.parent.name else path.stem)
+    except OSError:
+        # Sondar o filesystem com um nome invalido (lista inline longa) estoura
+        # o ENAMETOOLONG do Linux (errno 36), que o pathlib nao ignora: aqui
+        # seguimos para a lista inline.
+        pass
 
     # lista inline: linhas "<qtd> <Nome>"
     if "\n" in raw or _LIST_LINE.match(raw):
