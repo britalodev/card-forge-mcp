@@ -81,9 +81,7 @@ class Settings:
 
     #: Flags extras passadas ao JVM (``-Xmx``, etc.).
     java_opts: str = field(
-        default_factory=lambda: os.environ.get(
-            "CARDFORGE_JAVA_OPTS", "-Xmx900m -XX:MaxMetaspaceSize=320m"
-        )
+        default_factory=lambda: os.environ.get("CARDFORGE_JAVA_OPTS", "-Xmx2g")
     )
 
     #: Roda a engine sem display. Num container não existe X11, e o modo ``sim``
