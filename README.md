@@ -37,6 +37,11 @@ Roda no seu homelab (k3s + Traefik) e é acessado por qualquer cliente MCP via
 | `forge_deck_from_list` | lista de texto → `.dck` que a engine lê |
 | `forge_simulate_match` | N partidas IA x IA entre dois decks → win rate |
 | `forge_simulate_tournament` | mesa com N decks (round-robin, N jogos por par) |
+| `forge_game_create` | **partida interativa**: uma cadeira é jogada por você, as outras pela IA |
+| `forge_game_state` | estado da mesa + a **pergunta pendente** (o que a engine espera de você) |
+| `forge_game_answer` | responde a pergunta (qual carta conjurar, quem atacar, como dividir dano…) |
+| `forge_game_advance` | espera a próxima pergunta (ou o fim da partida) |
+| `forge_game_close` | encerra a partida |
 
 > **Cuidado ao reportar win rate:** a IA do Forge é heurística — boa com
 > Aggro e midrange, fraca com control, ruim com combo (é o que diz o `docs/AI.md`

@@ -10,6 +10,11 @@ Tools:
   forge_deck_check           legalidade do deck no formato pedido
   forge_deck_from_list       lista de texto -> .dck pronto para a engine
   forge_simulate_match       N partidas IA x IA entre dois decks -> win rate
+  forge_game_create          partida interativa: uma cadeira e jogada por voce
+  forge_game_state           estado da mesa + a pergunta pendente
+  forge_game_answer          responde a pergunta (conjurar, atacar, dano)
+  forge_game_advance         espera a proxima pergunta (ou o fim da partida)
+  forge_game_close           encerra a partida
   forge_simulate_tournament  mesa com N decks (round-robin ou torneio suíço)
 """
 
@@ -32,6 +37,11 @@ from .config import AI_PROFILES, GAME_TYPES, TOURNAMENT_TYPES, settings as defau
 from .decks import Deck, check_deck, resolve_deck
 from .installer import InstallError, ensure_installed
 from .sim import SimError, run_simulation, summarize
+from .session import advance as session_advance
+from .session import answer as session_answer
+from .session import close as session_close
+from .session import create as session_create
+from .session import state as session_state
 
 logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO").upper(),
@@ -52,6 +62,14 @@ identidade de cor.
 
 Use `forge_simulate_match` para medir a performance de um deck (win rate contra
 outro deck) e `forge_simulate_tournament` para uma mesa com vários decks.
+
+Para JOGAR (nao so medir): `forge_game_create` cria uma partida em que uma
+cadeira e controlada pelo cliente e as outras pela IA da engine. A engine roda
+a partida e, quando a cadeira remota precisa de uma decisao, publica uma
+"pergunta" em `forge_game_state` (`state.question`, com `id`, `kind` e
+`options`). Responda com `forge_game_answer(session_id, question_id, choice=[...])`
+(indice da opcao; em "damage", um indice por ponto de dano). Se nao responder
+dentro do timeout, a IA assume e o jogo continua.
 
 IMPORTANTE — leia antes de reportar win rate: a IA do Forge é heurística, boa com
 Aggro e midrange, fraca com control e ruim com combo (documentação da própria
@@ -569,6 +587,105 @@ def forge_simulate_tournament(
             "Não é previsão de resultado contra humano."
         ],
     }
+
+
+# ------------------------------------------------------- partidas interativas
+@mcp.tool
+def forge_game_create(
+    decks: list[str],
+    format: str = "Commander",
+    interactive_seat: int = 0,
+    ai_profiles: list[str] | None = None,
+    clock_s: int = 120,
+    answer_timeout_s: int = 60,
+) -> dict[str, Any]:
+    """Cria uma partida interativa: uma cadeira é jogada por você, as outras pela IA.
+
+    Args:
+        decks: Lista de decks (listas `.txt`, pastas, `.dck` ou texto).
+        format: Variante de jogo da engine (padrão "Commander").
+        interactive_seat: Índice da cadeira controlada por você (0 = primeiro deck).
+        ai_profiles: Perfil de IA por cadeira (a interativa ignora o perfil).
+        clock_s: Segundos antes de a partida ser declarada empate.
+        answer_timeout_s: Segundos que a engine espera por sua resposta antes de
+            a IA assumir a decisão (o jogo nunca trava por falta de resposta).
+
+    Returns:
+        `session_id` (use nas demais tools) e o estado inicial da mesa.
+    """
+    if len(decks) < 2:
+        raise ValueError("precisa de pelo menos 2 decks")
+    resolved = [resolve_deck(d, f"Deck {i + 1}") for i, d in enumerate(decks)]
+    profiles = list(ai_profiles or [])
+    while len(profiles) < len(resolved):
+        profiles.append("Default")
+    return session_create(
+        resolved,
+        interactive_seat=interactive_seat,
+        fmt=format,
+        ai_profiles=profiles,
+        clock_s=clock_s,
+        answer_timeout_s=answer_timeout_s,
+    )
+
+
+@mcp.tool
+def forge_game_state(session_id: str) -> dict[str, Any]:
+    """Estado da partida interativa: mesa, fase, vida e a pergunta pendente.
+
+    Args:
+        session_id: Id devolvido por `forge_game_create`.
+
+    Returns:
+        O estado: `seats` (vida, mão, permanentes), `turn`, `phase`,
+        `question` (a decisão que o motor está esperando de você, com as
+        opções e o `id` para responder) e `log_tail`.
+    """
+    return session_state(session_id)
+
+
+@mcp.tool
+def forge_game_answer(
+    session_id: str,
+    question_id: int,
+    choice: list[int] | None = None,
+    value: int | None = None,
+    text: str | None = None,
+) -> dict[str, Any]:
+    """Responde a pergunta pendente da cadeira interativa.
+
+    Args:
+        session_id: Id da partida.
+        question_id: Id da pergunta (vem em `state.question.id`).
+        choice: Índices das opções escolhidas (1-based nas alternativas da
+            pergunta; pode repetir, ex.: um índice por ponto de dano).
+        value: Valor numérico, quando a pergunta pedir um número.
+        text: Resposta em texto, quando a pergunta pedir um nome/tipo.
+
+    Returns:
+        Confirmação. Depois chame `forge_game_state` ou `forge_game_advance`.
+    """
+    return session_answer(session_id, question_id, choice=choice, value=value, text=text)
+
+
+@mcp.tool
+def forge_game_advance(session_id: str, wait_s: float = 30.0) -> dict[str, Any]:
+    """Espera a próxima pergunta da cadeira interativa (ou o fim da partida).
+
+    Args:
+        session_id: Id da partida.
+        wait_s: Segundos máximos de espera.
+
+    Returns:
+        O estado atualizado e `has_question` (se há pergunta esperando resposta).
+    """
+    return session_advance(session_id, wait_s)
+
+
+@mcp.tool
+def forge_game_close(session_id: str) -> dict[str, Any]:
+    """Encerra a partida interativa e libera a thread da engine."""
+    return session_close(session_id)
 
 
 # ------------------------------------------------------------------- main
