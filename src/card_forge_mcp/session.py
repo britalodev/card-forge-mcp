@@ -41,17 +41,24 @@ def _bridge() -> Bridge:
 def create(
     decks: list[Deck],
     *,
+    interactive_seats: list[int] | None = None,
     interactive_seat: int = 0,
     fmt: str = "Commander",
     ai_profiles: list[str] | None = None,
     clock_s: int = 120,
     answer_timeout_s: int = 60,
 ) -> dict[str, Any]:
-    """Cria a partida e começa a rodar (a thread da engine assume sozinha)."""
+    """Cria a partida e começa a rodar (a thread da engine assume sozinha).
+
+    ``interactive_seats`` lista as cadeiras controladas pelo cliente (varias
+    cadeiras = uma mesa inteira de agentes). Se ficar vazio, usa
+    ``interactive_seat``.
+    """
     if len(decks) < 2:
         raise ValueError("precisa de pelo menos 2 decks")
-    if not 0 <= interactive_seat < len(decks):
-        raise ValueError("interactive_seat fora de faixa")
+    seats = list(interactive_seats) if interactive_seats else [interactive_seat]
+    if any(not 0 <= s < len(decks) for s in seats):
+        raise ValueError("interactive_seats fora de faixa")
     profiles = list(ai_profiles or [])
     while len(profiles) < len(decks):
         profiles.append("Default")
@@ -62,7 +69,7 @@ def create(
         {
             "decks": [_deck_payload(d) for d in decks],
             "format": fmt,
-            "interactive_seat": interactive_seat,
+            "interactive_seats": seats,
             "ai_profiles": profiles,
             "clock_s": clock_s,
             "answer_timeout_s": answer_timeout_s,
@@ -84,6 +91,12 @@ def answer(
     value: int | None = None,
     text: str | None = None,
 ) -> dict[str, Any]:
+    """Responde a pergunta pendente.
+
+    ``choice`` traz os indices das opcoes escolhidas, **base 0** (0 = primeira
+    opcao de ``question.options``). Pode repetir: em ``kind="damage"`` o
+    cliente envia um indice por ponto de dano.
+    """
     br = _bridge()
     params: dict[str, Any] = {"session_id": session_id, "question_id": question_id}
     if choice is not None:

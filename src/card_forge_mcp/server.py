@@ -63,13 +63,15 @@ identidade de cor.
 Use `forge_simulate_match` para medir a performance de um deck (win rate contra
 outro deck) e `forge_simulate_tournament` para uma mesa com vários decks.
 
-Para JOGAR (nao so medir): `forge_game_create` cria uma partida em que uma
-cadeira e controlada pelo cliente e as outras pela IA da engine. A engine roda
-a partida e, quando a cadeira remota precisa de uma decisao, publica uma
-"pergunta" em `forge_game_state` (`state.question`, com `id`, `kind` e
-`options`). Responda com `forge_game_answer(session_id, question_id, choice=[...])`
-(indice da opcao; em "damage", um indice por ponto de dano). Se nao responder
-dentro do timeout, a IA assume e o jogo continua.
+Para JOGAR (nao so medir): `forge_game_create` cria uma partida em que uma ou
+mais cadeiras sao controladas pelo cliente (`interactive_seats`) e as outras pela
+IA da engine. A engine roda a partida e, quando a cadeira remota precisa de uma
+decisao, publica uma "pergunta" em `forge_game_state` (`state.question`, com `id`,
+`kind` e `options`). Responda com
+`forge_game_answer(session_id, question_id, choice=[...])` — os indices sao
+**base 0** (0 = primeira opcao de `question.options`); em `kind="damage"`, envie
+um indice por ponto de dano. Se nao responder dentro do timeout, a IA assume e o
+jogo continua.
 
 IMPORTANTE — leia antes de reportar win rate: a IA do Forge é heurística, boa com
 Aggro e midrange, fraca com control e ruim com combo (documentação da própria
@@ -594,18 +596,23 @@ def forge_simulate_tournament(
 def forge_game_create(
     decks: list[str],
     format: str = "Commander",
+    interactive_seats: list[int] | None = None,
     interactive_seat: int = 0,
     ai_profiles: list[str] | None = None,
     clock_s: int = 120,
     answer_timeout_s: int = 60,
 ) -> dict[str, Any]:
-    """Cria uma partida interativa: uma cadeira é jogada por você, as outras pela IA.
+    """Cria uma partida interativa: as cadeiras indicadas são jogadas por você.
 
     Args:
         decks: Lista de decks (listas `.txt`, pastas, `.dck` ou texto).
         format: Variante de jogo da engine (padrão "Commander").
-        interactive_seat: Índice da cadeira controlada por você (0 = primeiro deck).
-        ai_profiles: Perfil de IA por cadeira (a interativa ignora o perfil).
+        interactive_seats: Índices das cadeiras controladas por você. Com todas
+            as cadeiras aqui, a mesa é uma mesa de agentes (ninguém joga com a
+            IA da engine, então a comparação é justa).
+        interactive_seat: Cadeira controlada por você (usada se
+            `interactive_seats` ficar vazio).
+        ai_profiles: Perfil de IA por cadeira (as interativas ignoram).
         clock_s: Segundos antes de a partida ser declarada empate.
         answer_timeout_s: Segundos que a engine espera por sua resposta antes de
             a IA assumir a decisão (o jogo nunca trava por falta de resposta).
@@ -621,6 +628,7 @@ def forge_game_create(
         profiles.append("Default")
     return session_create(
         resolved,
+        interactive_seats=interactive_seats,
         interactive_seat=interactive_seat,
         fmt=format,
         ai_profiles=profiles,
@@ -657,8 +665,9 @@ def forge_game_answer(
     Args:
         session_id: Id da partida.
         question_id: Id da pergunta (vem em `state.question.id`).
-        choice: Índices das opções escolhidas (1-based nas alternativas da
-            pergunta; pode repetir, ex.: um índice por ponto de dano).
+        choice: Índices das opções escolhidas, **base 0** (0 = primeira opção
+            de `question.options`). Pode repetir, ex.: um índice por ponto de
+            dano em `kind="damage"`.
         value: Valor numérico, quando a pergunta pedir um número.
         text: Resposta em texto, quando a pergunta pedir um nome/tipo.
 
