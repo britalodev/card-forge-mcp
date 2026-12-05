@@ -82,6 +82,17 @@ try {
 } catch { }
 
 Write-Host "==> mcp" -ForegroundColor Cyan
+# O PVC (card-forge-data) e imutavel depois de criado: o cluster preenche
+# volumeName/storageClassName e um apply que tente limpa-los falha com
+# "spec is immutable". Ele mora em k8s/pvc.yaml e so e criado quando ainda
+# nao existe; o manifesto principal aplica o resto.
+$pvcExiste = (kubectl -n $Namespace get pvc card-forge-data --ignore-not-found 2>$null | Out-String)
+if ([string]::IsNullOrWhiteSpace($pvcExiste)) {
+    Write-Host "    criando o PVC card-forge-data" -ForegroundColor DarkGray
+    kubectl apply -f k8s/pvc.yaml
+} else {
+    Write-Host "    PVC card-forge-data ja existe (imutavel, preservado)" -ForegroundColor DarkGray
+}
 kubectl apply -f k8s/mcp.yaml
 
 if ($hostAtual -and $hostAtual -notlike "*britalodev.com*") {

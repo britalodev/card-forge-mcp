@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: card-forge-data
+  namespace: cardforge
+  labels:
+    app: card-forge-mcp
+spec:
+  accessModes:
+    # ReadWriteOnce: o Deployment usa strategy Recreate, então o volume é
+    # desmontado antes do pod novo subir (sem conflito de montagem).
+    - ReadWriteOnce
+  resources:
+    requests:
+      # Engine extraída (~420 MB) + tarball (287 MB) + cache de .deb (~200 MB).
+      storage: 4Gi
