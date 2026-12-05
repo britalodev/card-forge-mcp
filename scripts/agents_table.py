@@ -336,6 +336,8 @@ def main() -> int:
             nome = c.nome if c else "?"
             arq = c.arquetipo if c else "?"
             marca = " <-- VENCEDOR" if s.get("name") == vencedor else ""
+            if s.get("in_game") is False:
+                marca += " [derrotado]"
             print(
                 f"  seat{s.get('seat')} {nome:<8} [{arq:<8}] vida={s.get('life'):<3} "
                 f"permanentes={len(s.get('battlefield') or []):<3} "
