@@ -32,6 +32,16 @@ AGENTES: dict[str, tuple[str, str]] = {
     "Sin": ("Sin, Spira's Punishment - Sultai Commander 10", "midrange"),
     "Sidar": ("Sidar Jabari of Zhalfir - Esper Commander 10", "tempo"),
     "Kykar": ("Kykar, Zephyr Awakener - Azorius Commander 10", "control"),
+    # Mesa do Vren: controle mono-preto contra tres arquetipos distintos.
+    "Vren": ("Vren, the Relentless - Commander 10", "control"),
+    "Mishra": ("Mishra, Eminent One - Grixis Commander 10", "midrange"),
+    "Omnath": ("Omnath, Locus of the Roil - Temur Commander 10", "midrange"),
+}
+
+#: Mesaes nomeadas (para "--mesa N"). Cada mesa e uma lista de agentes.
+MESAS: dict[str, list[str]] = {
+    "vren": ["Vren", "Mishra", "Omnath", "Renata"],
+    "original": ["Renata", "Sin", "Sidar", "Kykar"],
 }
 
 #: cartas de terra / fixas (base de mana)
@@ -50,6 +60,16 @@ REMOCAO = (
     "kirtar's wrath", "tar snare", "wing snare", "plummet", "fear",
     "ancestral vengeance", "snapsail glider", "monk's fist", "flamewake",
     "prophetic prism", "blood servitor", "graven abomination", "time ebb",
+    # Vren (controle mono-preto): remocao e counter
+    "bone splinters", "clutch of currents", "cremate", "disfigure", "dispel",
+    "dive down", "eaten alive", "mizzium skin", "syncopate", "ulcerate",
+    "unsummon", "agony warp", "anoint with affliction", "anticipate",
+    "bile blight", "blightbelly rat", "burglar rat", "devour flesh", "disperse",
+    "eliminate", "essence scatter", "eth's verdict", "grasp of darkness",
+    "heartless act", "into the roil", "nausea", "negate", "nezumi cutthroat",
+    "omenspeaker", "power word kill", "ravenous rats", "shrivel",
+    "strategic planning", "walk the plank", "winds of rebuke", "cancel",
+    "convolute", "debt to the kami", "flay essence", "fleshbag marauder",
 )
 #: valor, token, draw, ramp
 VALOR = (
@@ -70,6 +90,14 @@ VALOR = (
     "mardu skullhunter", "cloud crusader", "kree commandos", "welkin tern",
     "floodhound", "plated seastrider", "azorius skyguard", "callous inspector",
     "dromar's charm", "serra angel", "tumble magnet",
+    # Vren: draw/recursao
+    "compulsive research", "think twice", "mulldrifter", "elder historian",
+    # Mishra: value/engenharia
+    "etched champion", "chrome replicator", "perilous vault", "barter in blood",
+    "tanglebloom", "pithing needle", "marut",
+    # Omnath: poder/ramp
+    "stormcrag elemental", "highland game", "roc hunter", "sprite dragon",
+    "gruul turf", "reckless cohort", "grand ball guest",
 )
 #: cartas que produzem token (prioridade para control)
 TOKENS = (
@@ -260,19 +288,29 @@ def escolher(c: Cadeira, q: dict[str, Any]) -> list[int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--decks", nargs="+", default=list(AGENTES))
+    ap.add_argument("--mesa", choices=sorted(MESAS), help="mesa nomeada")
+    ap.add_argument("--decks", nargs="+", help="agentes (sobrescreve --mesa)")
     ap.add_argument("--format", default="Commander")
     ap.add_argument("--clock", type=int, default=900)
     ap.add_argument("--answer-timeout", type=int, default=45)
     ap.add_argument("--max-turns", type=int, default=120)
+    ap.add_argument("--games", type=int, default=1, help="numero de partidas a jogar")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
-    nomes = args.decks
+    if args.decks:
+        nomes = args.decks
+    elif args.mesa:
+        nomes = MESAS[args.mesa]
+    else:
+        nomes = MESAS["vren"]
     desconhecidos = [n for n in nomes if n not in AGENTES]
     if desconhecidos:
         print(f"agentes desconhecidos: {desconhecidos}", file=sys.stderr)
         print(f"disponiveis: {list(AGENTES)}", file=sys.stderr)
+        return 2
+    if len(nomes) < 2 or len(nomes) > 4:
+        print(f"a mesa precisa de 2 a 4 agentes (recebido: {len(nomes)})", file=sys.stderr)
         return 2
 
     decks = [resolve_deck(str(DECK_ROOT / AGENTES[n][0])) for n in nomes]
@@ -282,6 +320,33 @@ def main() -> int:
     for c, d in zip(cadeiras, decks):
         print(f"  seat{c.seat} {c.nome:<8} [{c.arquetipo:<8}] {d.commander} ({d.total_count} cartas)")
 
+    placar: dict[str, int] = {n: 0 for n in nomes}
+    for partida in range(1, args.games + 1):
+        if args.games > 1:
+            print(f"\n{'=' * 68}\nPARTIDA {partida}/{args.games}\n{'=' * 68}")
+        # SOMA as vitorias: dict.update() sobrescreveria os contadores.
+        for agente, v in jogar_partida(decks, cadeiras, args).items():
+            placar[agente] = placar.get(agente, 0) + v
+    if args.games > 1:
+        print(f"\n{'=' * 68}\nPLACAR ({args.games} partidas)\n{'=' * 68}")
+        for n, v in sorted(placar.items(), key=lambda kv: -kv[1]):
+            print(f"  {n:<8} [{AGENTES[n][1]:<8}] {v} vitoria(s)")
+    return 0
+
+
+def _nome_vencedor(resultado: dict[str, Any]) -> str | None:
+    """'Ai(1)-Vren, the Relentless - Commander 10' -> 'Vren'."""
+    bruto = resultado.get("winner")
+    if not bruto:
+        return None
+    for nome in AGENTES:
+        if nome.lower() in str(bruto).lower():
+            return nome
+    return None
+
+
+def jogar_partida(decks: list[Any], cadeiras: list[Cadeira], args: Any) -> dict[str, int]:
+    """Joga UMA partida e devolve {agente: vitorias}."""
     sessao = create(
         decks,
         interactive_seats=list(range(len(decks))),
@@ -290,9 +355,8 @@ def main() -> int:
         answer_timeout_s=args.answer_timeout,
     )
     sid = sessao["session_id"]
-    print(f"\nsessao {sid} -- todas as cadeiras interativas (nenhum assento joga com a IA)\n")
+    print(f"\nsessao {sid} -- todas as cadeiras interativas (nenhum assento joga com a IA)")
 
-    stats = {c.seat: 0 for c in cadeiras}
     respostas = {c.seat: 0 for c in cadeiras}
     try:
         for _ in range(args.max_turns * 8):
@@ -311,7 +375,6 @@ def main() -> int:
             for c in cadeiras:
                 c.atualizar(est)
             seat = q.get("seat")
-            stats[seat] = stats.get(seat, 0) + 1
             c = next((x for x in cadeiras if x.seat == seat), None)
             if c is None:
                 time.sleep(0.1)
@@ -339,11 +402,10 @@ def main() -> int:
             if s.get("in_game") is False:
                 marca += " [derrotado]"
             print(
-                f"  seat{s.get('seat')} {nome:<8} [{arq:<8}] vida={s.get('life'):<3} "
+                f"  seat{s.get('seat')} {nome:<8} [{arq:<8}] vida={s.get('life'):<4} "
                 f"permanentes={len(s.get('battlefield') or []):<3} "
                 f"decisoes={respostas.get(s.get('seat'), 0):<4}{marca}"
             )
-        #Permanentes finais do vencedor
         if vencedor:
             for s in est.get("seats", []):
                 if s.get("name") == vencedor:
@@ -359,7 +421,8 @@ def main() -> int:
             close(sid)
         except Exception:  # noqa: BLE001
             pass
-    return 0
+    venceu = _nome_vencedor(resultado)
+    return {venceu: 1} if venceu else {}
 
 
 if __name__ == "__main__":
