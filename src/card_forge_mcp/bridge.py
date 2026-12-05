@@ -7,6 +7,7 @@ mais lento (paga boot de JVM a cada chamada) mas produz o mesmo resultado.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import os
@@ -14,7 +15,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import httpx
 
@@ -50,11 +51,25 @@ class Bridge:
     def __init__(self, cfg: Settings | None = None):
         self.cfg = cfg or default_settings()
         self.cfg.ensure_dirs()
-        self.state_path = self.cfg.home / "bridge-state.json"
+        self.state_path = self._state_path()
         self.log_path = self.cfg.home / "bridge.log"
         self._proc: subprocess.Popen | None = None
         self._port: int | None = None
         self._token: str | None = None
+
+    def _state_path(self) -> Path:
+        """Arquivo onde o bridge publica porta/token.
+
+        Por padrao e ``<home>/bridge-state.json``. Dois processos MCP nao
+        podem compartilhar o mesmo arquivo: o segundo sobrescreve o state do
+        primeiro, e cada bridge (JVM) tem o proprio ``SessionManager`` -- as
+        partidas nao seriam compartilhadas. Por isso ``CARDFORGE_BRIDGE_STATE``
+        permite dar um state file proprio a cada processo.
+        """
+        custom = os.environ.get("CARDFORGE_BRIDGE_STATE")
+        if custom:
+            return Path(custom)
+        return self.cfg.home / "bridge-state.json"
 
     # ------------------------------------------------------------- descoberta
     def jar_path(self) -> Path | None:
@@ -161,9 +176,58 @@ class Bridge:
 
     # ---------------------------------------------------------------- start
     def start(self, timeout_s: int = 180) -> None:
-        """Sobe o bridge e espera ficar pronto."""
+        """Sobe o bridge e espera ficar pronto.
+
+        O state file e compartilhado entre processos: o primeiro que sobe
+        publica porta/token, e os seguintes apenas reusam. Por isso o start
+        e protegido por um lock -- sem ele, dois processosSubindo ao mesmo
+        tempo um sobrescreve o state do outro, e o perdedor do lock passa a
+        falar com o bridge errado (token invalido).
+        """
         if self.running():
             return
+        with self._start_lock():
+            if self.running():
+                return
+            self._start_locked(timeout_s)
+
+    @contextlib.contextmanager
+    def _start_lock(self) -> Iterator[None]:
+        """Lock por arquivo: garante que so um processo sobe o bridge."""
+        lock_path = self.state_path.with_suffix(self.state_path.suffix + ".lock")
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        deadline = time.monotonic() + 120.0
+        handle = None
+        while True:
+            try:
+                handle = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_RDWR)
+                break
+            except FileExistsError:
+                # lock orfao (processo morreu): remove depois de um tempo
+                try:
+                    if time.time() - lock_path.stat().st_mtime > 120.0:
+                        lock_path.unlink(missing_ok=True)
+                        continue
+                except OSError:
+                    pass
+                if time.monotonic() > deadline:
+                    # sem lock, segue mesmo assim: pior caso dois bridges
+                    # coexistem e o state aponta para o mais recente.
+                    yield
+                    return
+                time.sleep(0.25)
+        try:
+            yield
+        finally:
+            if handle is not None:
+                os.close(handle)
+            try:
+                lock_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+    def _start_locked(self, timeout_s: int) -> None:
+        """Sobe o bridge (com o lock ja adquirido)."""
         jar = self.ensure_jar()
         forge_jar = self.cfg.jar_path
         if not forge_jar.is_file():
