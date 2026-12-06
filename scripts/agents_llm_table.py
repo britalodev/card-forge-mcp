@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_ctx  # noqa: E402
-from agent_llm import SISTEMA, extrair_escolha, montar_prompt  # noqa: E402
+from agent_llm import extrair_escolha, montar_prompt, sistema_para  # noqa: E402
 from agents_table import AGENTES, MESAS  # noqa: E402
 from card_forge_mcp.decks import resolve_deck  # noqa: E402
 from card_forge_mcp.session import close, create, state  # noqa: E402
@@ -47,9 +47,11 @@ DECK_ROOT = Path(r"C:\mtg32decks")
 class Agente:
     """Um agente: uma cadeira, seu nome e seu historico de conversa."""
 
-    def __init__(self, seat: int, nome: str) -> None:
+    def __init__(self, seat: int, nome: str, arquetipo: str = "") -> None:
         self.seat = seat
         self.nome = nome
+        #: o arquetipo do deck vira a diretriz de estilo do prompt
+        self.arquetipo = arquetipo
         self.decisoes = 0
         self.falhas = 0
         self.vazios = 0
@@ -58,7 +60,7 @@ class Agente:
         self.historico: list[str] = []
 
     def prompt(self, ctx: dict[str, Any]) -> str:
-        base = montar_prompt(ctx, self.nome)
+        base = montar_prompt(ctx, self.nome, self.arquetipo)
         if not self.historico:
             return base
         return (
@@ -90,7 +92,7 @@ def jogar_partida(
     print(f"\nsessao {sid} -- {len(nomes)} agentes LLM, todas as cadeiras interativas")
 
     llm = ClienteOllama()
-    agentes = [Agente(i, n) for i, n in enumerate(nomes)]
+    agentes = [Agente(i, n, AGENTES.get(n, ("", ""))[1]) for i, n in enumerate(nomes)]
 
     def _parar(signum, frame):  # noqa: ARG001
         # Parada limpa: a sessao e fechada no finally e o JSON do placar sai.
@@ -131,7 +133,9 @@ def jogar_partida(
             escolha: list[int] | None = None
             for tokens in (2000, 4000):
                 try:
-                    texto = llm.perguntar(prompt, sistema=SISTEMA, max_tokens=tokens)
+                    texto = llm.perguntar(
+                        prompt, sistema=sistema_para(agente.arquetipo), max_tokens=tokens
+                    )
                 except ErroLLM as exc:
                     agente.falhas += 1
                     print(f"    [seat{seat}] LLM falhou: {str(exc)[:120]}")

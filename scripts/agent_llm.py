@@ -61,6 +61,40 @@ Seja concreto e rapido: responda so o JSON, sem explicacao longa.
 """
 
 
+#: Diretriz de estilo por arquetipo. CURTA de proposito: prompt longo faz o
+#: modelo raciocinar demais e estourar o max_tokens (a resposta volta vazia).
+ESTRATEGIAS: dict[str, str] = {
+    "aggro": (
+        "Estilo AGGRO: baixe o mais rapido possivel e ataque com tudo. "
+        "Use remocao so em permanente que realmente bloqueie seu ataque; "
+        "remover o Commander do oponente e o objetivo final."
+    ),
+    "tempo": (
+        "Estilo TEMPO: remova o que atrapalha, use contadores e golpes por "
+        "dano, e jogue na initiative para atacar antes do oponente se "
+        "recuperar. Remova a criatura mais importante do tabuleiro."
+    ),
+    "midrange": (
+        "Estilo MIDRANGE: value cada carta pelo custo, use rampa e tokens "
+        "para manter presenca no tabuleiro, e ataque quando estiver "
+        "favoravel. Remova o que ameaca o seu Commander."
+    ),
+    "control": (
+        "Estilo CONTROLE: tire recursos do oponente, use remocao quando "
+        "precisar respirar e drene a vida dele com fadiga. Ataque so "
+        "quando for uma troca boa."
+    ),
+}
+
+
+def sistema_para(arquetipo: str) -> str:
+    """Prompt de sistema com a diretriz do arquetipo (ou o generico)."""
+    estilo = ESTRATEGIAS.get((arquetipo or "").strip().lower())
+    if not estilo:
+        return SISTEMA
+    return SISTEMA + "\n\n" + estilo
+
+
 def extrair_escolha(texto: str) -> list[int] | None:
     """Extrai a lista de indices do JSON do LLM.
 
@@ -131,7 +165,7 @@ def _resumir(lista: list[str], limite: int = 8) -> str:
     return ", ".join(lista[:limite]) + f" (+{len(lista) - limite})"
 
 
-def montar_prompt(ctx: dict[str, Any], nome: str) -> str:
+def montar_prompt(ctx: dict[str, Any], nome: str, arquetipo: str = "") -> str:
     """Monta o prompt: estado da mesa + pergunta + opcoes.
 
     Curto de proposito: prompt longo faz o modelo raciocinar demais e
@@ -141,6 +175,11 @@ def montar_prompt(ctx: dict[str, Any], nome: str) -> str:
     linhas = [
         f"Voce e {nome}. Turno {ctx.get('turno')}, fase {ctx.get('fase')}, "
         f"sua cadeira {ctx.get('minha_cadeira')}.",
+    ] + (
+        [f"Seu estilo de jogo e {arquetipo.upper()}."]
+        if arquetipo
+        else []
+    ) + [
         "",
         "MESA:",
     ]
@@ -175,6 +214,7 @@ def main() -> int:
     ap.add_argument("--session", required=True, help="id da sessao da partida")
     ap.add_argument("--seat", type=int, required=True)
     ap.add_argument("--nome", default="Agente")
+    ap.add_argument("--arquetipo", default="", help="aggro|control|tempo|midrange")
     ap.add_argument("--max-decisoes", type=int, default=1200)
     ap.add_argument("--log", default="")
     args = ap.parse_args()
