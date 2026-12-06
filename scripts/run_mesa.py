@@ -37,6 +37,78 @@ def _arquivos(nome: str) -> tuple[Path, Path]:
     return ESTADO / f"{nome}.json", ESTADO / f"{nome}.log"
 
 
+def _session_id(dados: dict[str, Any]) -> str | None:
+    """Le o session_id da saida do orquestrador.
+
+    A saida pode ter mais de uma sessao (uma tentativa que morreu e outra
+    que entrou): vale a ULTIMA.
+    """
+    saida = dados.get("saida")
+    if not saida:
+        return None
+    try:
+        linhas = Path(saida).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    achado = None
+    for linha in linhas:
+        if "sessao sess-" in linha:
+            try:
+                achado = linha.split("sessao ", 1)[1].split()[0]
+            except IndexError:
+                continue
+    return achado
+
+
+def _estado_vivo(dados: dict[str, Any]) -> dict[str, Any] | None:
+    """Consulta o estado da partida no bridge (leitura).
+
+    O bridge e o mesmo do MCP (state file em CARDFORGE_HOME), entao a sessao
+    criada pelo orquestrador e visivel aqui.
+    """
+    sid = _session_id(dados)
+    if not sid:
+        return None
+    # o bridge mora em CARDFORGE_HOME: sem essa env, a busca do state file
+    # cai no home padrao e nao acha o bridge do orquestrador.
+    os.environ.setdefault(
+        "CARDFORGE_HOME", str(Path.home() / ".local" / "share" / "card-forge")
+    )
+    try:
+        sys.path.insert(0, str(RAIZ / "src"))
+        from card_forge_mcp.session import state  # noqa: PLC0415
+
+        r = state(sid)
+        if not r.get("ok"):
+            return None
+        return r.get("state") or {}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _imprimir_estado_vivo(dados: dict[str, Any], estado: dict[str, Any]) -> None:
+    """Imprime o tabuleiro da mesa."""
+    q = estado.get("question")
+    print(
+        f"    sesso {estado.get('session_id', '?')} | turno {estado.get('turn')} "
+        f"| fase {estado.get('phase')} | status {estado.get('status')}"
+    )
+    if q:
+        print(
+            f"    pergunta pendente: cadeira {q.get('seat')} | {q.get('kind')} "
+            f"| id {q.get('id')} | {len(q.get('options') or [])} opcoes"
+        )
+    for x in estado.get("seats") or []:
+        pers = ", ".join(
+            f"{b.get('name')} {b.get('current_pt')}" for b in (x.get("battlefield") or [])
+        ) or "(vazio)"
+        mao = len(x.get("hand") or [])
+        print(
+            f"    seat{x.get('seat')} vida={x.get('life'):<4} em_jogo={x.get('in_game')} "
+            f"mao={mao:<3} tabuleiro: {pers}"
+        )
+
+
 def status() -> int:
     """Estado das mesas conhecidas."""
     if not ESTADO.exists():
@@ -55,6 +127,10 @@ def status() -> int:
             f"| mesa={dados.get('mesa')} jogos={dados.get('games')} "
             f"PID={pid} {'(rodando)' if vivo else '(parado)'}"
         )
+        if dados.get("estado") == "rodando":
+            vivo = _estado_vivo(dados)
+            if vivo:
+                _imprimir_estado_vivo(dados, vivo)
         res = dados.get("resultado")
         if res and Path(res).exists():
             try:
@@ -239,6 +315,30 @@ def iniciar(args: argparse.Namespace) -> int:
     return 0
 
 
+def tabuleiro() -> int:
+    """Estado AO VIVO da mesa rodando (sessoes, vidas, tabuleiros)."""
+    if not ESTADO.exists():
+        print("nenhuma mesa registrada")
+        return 1
+    achou = False
+    for f in sorted(ESTADO.glob("mesa-*.json")):
+        if f.name.endswith(".resultado.json"):
+            continue
+        dados = json.loads(f.read_text(encoding="utf-8"))
+        if dados.get("estado") != "rodando" or not _vivo(dados.get("pid")):
+            continue
+        achou = True
+        print(f"  {dados.get('nome')} (PID {dados.get('pid')})")
+        vivo = _estado_vivo(dados)
+        if vivo:
+            _imprimir_estado_vivo(dados, vivo)
+        else:
+            print("    (nao consegui ler a sessao)")
+    if not achou:
+        print("nenhuma mesa rodando")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mesa", default="quatro")
@@ -247,6 +347,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=5400)
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--stop", action="store_true")
+    ap.add_argument("--tabuleiro", action="store_true", help="estado ao vivo da mesa")
     ap.add_argument(
         "--wait",
         action="store_true",
@@ -258,6 +359,8 @@ def main() -> int:
         return status()
     if args.stop:
         return parar()
+    if args.tabuleiro:
+        return tabuleiro()
     return iniciar(args)
 
 
