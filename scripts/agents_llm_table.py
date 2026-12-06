@@ -24,6 +24,8 @@ Para cada partida:
 from __future__ import annotations
 
 import argparse
+import json
+import signal
 import sys
 import time
 from pathlib import Path
@@ -68,7 +70,12 @@ class Agente:
 
 
 def jogar_partida(
-    nomes: list[str], decks: list[Any], clock: int, timeout_s: int, log: Path | None
+    nomes: list[str],
+    decks: list[Any],
+    clock: int,
+    timeout_s: int,
+    log: Path | None,
+    partidas: list[dict[str, Any]] | None = None,
 ) -> dict[str, int]:
     """Joga uma partida com um agente LLM por cadeira."""
     s = create(
@@ -83,6 +90,12 @@ def jogar_partida(
 
     llm = ClienteOllama()
     agentes = [Agente(i, n) for i, n in enumerate(nomes)]
+
+    def _parar(signum, frame):  # noqa: ARG001
+        # Parada limpa: a sessao e fechada no finally e o JSON do placar sai.
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _parar)
     inicio = time.monotonic()
     resultado: dict[str, Any] = {}
     try:
@@ -163,6 +176,8 @@ def jogar_partida(
             close(sid)
         except Exception:  # noqa: BLE001
             pass
+        if partidas is not None:
+            partidas.append({"partida": len(partidas) + 1, "interrompida": True})
 
     print("\n--- decisoes por agente ---")
     for a in agentes:
@@ -204,7 +219,14 @@ def main() -> int:
     ap.add_argument("--clock", type=int, default=1200)
     ap.add_argument("--timeout", type=int, default=3600, help="segundos por partida")
     ap.add_argument("--log", default="")
+    ap.add_argument("--json-saida", default="", help="grava o placar em JSON")
+    ap.add_argument("--estado", default="", help="grava o estado da mesa (com PID)")
     args = ap.parse_args()
+
+    def _sair(*_a):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _sair)
 
     nomes = args.decks or MESAS[args.mesa]
     desconhecidos = [n for n in nomes if n not in AGENTES]
@@ -218,17 +240,55 @@ def main() -> int:
         print(f"  {nome:<8} {d.commander} ({d.total_count} cartas)")
 
     placar: dict[str, int] = {n: 0 for n in nomes}
+    partidas: list[dict[str, Any]] = []
     for g in range(1, args.games + 1):
         if args.games > 1:
             print(f"\n{'=' * 70}\nPARTIDA {g}/{args.games}\n{'=' * 70}")
+        antes = dict(placar)
         for agente, v in jogar_partida(
-            nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None
+            nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None,
+            partidas,
         ).items():
             placar[agente] = placar.get(agente, 0) + v
-    if args.games > 1:
-        print(f"\n{'=' * 70}\nPLACAR ({args.games} partidas)\n{'=' * 70}")
-        for n, v in sorted(placar.items(), key=lambda kv: -kv[1]):
-            print(f"  {n:<8} [{AGENTES[n][1]:<8}] {v} vitoria(s)")
+        partidas.append(
+            {
+                "partida": g,
+                "placar_acumulado": dict(placar),
+                "ganhou_nesta": sorted(
+                    a for a in nomes if placar.get(a, 0) > antes.get(a, 0)
+                ),
+            }
+        )
+    print(f"\n{'=' * 70}\nPLACAR ({args.games} partidas)\n{'=' * 70}")
+    for n, v in sorted(placar.items(), key=lambda kv: -kv[1]):
+        print(f"  {n:<8} [{AGENTES[n][1]:<8}] {v} vitoria(s)")
+    if args.estado:
+        est = Path(args.estado)
+        try:
+            dados = json.loads(est.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            dados = {}
+        dados["estado"] = "terminado"
+        dados["fim"] = time.time()
+        dados["placar"] = placar
+        dados["partidas"] = partidas
+        est.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.json_saida:
+        Path(args.json_saida).write_text(
+            json.dumps(
+                {
+                    "mesa": args.mesa,
+                    "decks": nomes,
+                    "games": args.games,
+                    "placar": placar,
+                    "partidas": partidas,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(f"\nJSON: {args.json_saida}")
     return 0
 
 

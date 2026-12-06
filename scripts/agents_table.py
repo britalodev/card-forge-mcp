@@ -36,12 +36,18 @@ AGENTES: dict[str, tuple[str, str]] = {
     "Vren": ("Vren, the Relentless - Commander 10", "control"),
     "Mishra": ("Mishra, Eminent One - Grixis Commander 10", "midrange"),
     "Omnath": ("Omnath, Locus of the Roil - Temur Commander 10", "midrange"),
+    # Mesa dos 4 arquetipos: aggro / tempo izzet / ramp-token / controle.
+    "Obosh": ("Obosh, the Preypiercer - Rakdos Commander 10", "aggro"),
+    "Mizzix": ("Mizzix of the Izmagnus - Izzet Commander 10", "tempo"),
+    "Tocasia": ("Tocasia, Dig Site Mentor - Bant Commander 10", "midrange"),
+    "Sengir": ("Sengir, the Dark Baron - Mono Black Commander 10", "control"),
 }
 
 #: Mesaes nomeadas (para "--mesa N"). Cada mesa e uma lista de agentes.
 MESAS: dict[str, list[str]] = {
     "vren": ["Vren", "Mishra", "Omnath", "Renata"],
     "original": ["Renata", "Sin", "Sidar", "Kykar"],
+    "quatro": ["Obosh", "Mizzix", "Tocasia", "Sengir"],
 }
 
 #: cartas de terra / fixas (base de mana)
