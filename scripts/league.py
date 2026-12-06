@@ -9,9 +9,13 @@ Usa o bridge (JVM quente) para nao pagar boot a cada partida.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
+
+# heap enxuto por padrao (ver round_robin.py)
+os.environ.setdefault("CARDFORGE_JAVA_OPTS", "-Xmx700m -XX:MaxMetaspaceSize=320m")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 

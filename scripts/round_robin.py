@@ -10,9 +10,15 @@ Tempo: ~3,4 s por partida com o bridge quente => ~28 minutos.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
+
+# Heap enxuto por padrao: numa maquina com RAM apertada o JVM aborta ao tentar
+# commit de blocos de ~1 GB ("arquivo de paginacao muito pequeno", erro 1455).
+# O deploy em container define CARDFORGE_JAVA_OPTS=-Xmx2g e nao e afetado.
+os.environ.setdefault("CARDFORGE_JAVA_OPTS", "-Xmx700m -XX:MaxMetaspaceSize=320m")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -39,25 +45,42 @@ def main() -> int:
     confrontos: list[dict] = []
     started = time.monotonic()
     k = 0
+    desde_restart = 0
 
     for i in range(n):
         for j in range(i + 1, n):
             a, b = decks[i], decks[j]
             for _ in range(games_per_pair):
-                res = br.call_resilient(
-                    "match.simulate",
-                    {
-                        "decks": [
-                            {"name": a.name, "commander": a.commander, "cards": a.entries},
-                            {"name": b.name, "commander": b.commander, "cards": b.entries},
-                        ],
-                        "games": 1,
-                        "format": "Commander",
-                        "ai_profiles": ["Default", "Default"],
-                        "clock_s": 120,
-                    },
-                    timeout=600.0,
-                )
+                res = None
+                # o JVM pode morrer se o sistema estiver sem commit (erro 1455);
+                # nesse caso espera o sistema respirar e tenta de novo
+                for tentativa in range(4):
+                    try:
+                        res = br.call_resilient(
+                            "match.simulate",
+                            {
+                                "decks": [
+                                    {"name": a.name, "commander": a.commander, "cards": a.entries},
+                                    {"name": b.name, "commander": b.commander, "cards": b.entries},
+                                ],
+                                "games": 1,
+                                "format": "Commander",
+                                "ai_profiles": ["Default", "Default"],
+                                "clock_s": 120,
+                            },
+                            timeout=600.0,
+                        )
+                        break
+                    except Exception as exc:
+                        print(f"  !! partida {k+1} falhou ({str(exc)[:70]}); tentativa {tentativa+1}")
+                        time.sleep(20)
+                        try:
+                            br.start()
+                        except Exception:
+                            time.sleep(30)
+                if res is None:
+                    print(f"  !! DESISTIDO: {a.commander} vs {b.commander}")
+                    continue
                 r = res.get("results", [{}])[0]
                 winner = r.get("winner")
                 turno = r.get("turns")
@@ -76,6 +99,7 @@ def main() -> int:
                     rec[a.name]["turnos"].append(turno)
                     rec[b.name]["turnos"].append(turno)
                 k += 1
+                desde_restart += 1
                 confrontos.append(
                     {
                         "a": a.name,
@@ -85,6 +109,15 @@ def main() -> int:
                         "resultado": r.get("result"),
                     }
                 )
+                # reinicia o bridge de tempos em tempos: devolve a memoria do
+                # processo e evita que ele acumule estado ate o sistema travar
+                if desde_restart >= 40:
+                    desde_restart = 0
+                    try:
+                        br.stop()
+                        br.start()
+                    except Exception:
+                        pass
             if k % 10 == 0 or k == total_pairs * games_per_pair:
                 OUT.write_text(
                     json.dumps(

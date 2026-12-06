@@ -22,16 +22,16 @@ def read_md(folder: Path) -> dict:
     out: dict = {}
     m = re.search(r"\*\*Identidade de cor:\*\*\s*(\S+)", text)
     out["ci"] = m.group(1) if m else "?"
-    m = re.search(r"\*\*Orcamento:\*\* R\$ ([\d.]+) de R\$ 10,00 \(as 99 cartas\) \+ R\$ ([\d.]+)", text)
+    m = re.search(r"\*\*Orcamento:\*\* R\$ ([\d.,]+) de R\$ 10,00 \(as 99 cartas\) \+ R\$ ([\d.,]+)", text)
     if m:
-        out["orc99"] = float(m.group(1))
-        out["orccmd"] = float(m.group(2))
+        out["orc99"] = float(m.group(1).replace(",", "."))
+        out["orccmd"] = float(m.group(2).replace(",", "."))
     m = re.search(r"\*\*Terrenos:\*\* (\d+) \((\d+) basicos", text)
     if m:
         out["terras"] = int(m.group(1))
         out["basicas"] = int(m.group(2))
-    m = re.search(r"\*\*Bracket:\*\*\s*([^\n]+)", text)
-    out["bracket"] = m.group(1).strip() if m else ""
+    m = re.search(r"\*\*Bracket:\*\*\s*(\d+)\s*-\s*([A-Za-z ]+)", text)
+    out["bracket"] = f"{m.group(1)} - {m.group(2).strip()}" if m else ""
     # plano: primeira frase depois de "## Identidade e plano"
     m = re.search(r"## Identidade e plano\n\n(.+?)\n", text)
     out["plano"] = m.group(1).strip() if m else ""
@@ -45,9 +45,11 @@ def read_md(folder: Path) -> dict:
 
 def main() -> int:
     # o round-robin completo tem prioridade: e o unico metodo comparavel
-    fonte, rotulo = LEAGUE, "liga rotativa (3 adversarios/deck)"
+    fonte, rotulo = LEAGUE, "liga rotativa (3 adversarios/deck, metodo NAO comparavel)"
     if RR.is_file():
-        fonte, rotulo = RR, "round-robin completo"
+        rr = json.loads(RR.read_text(encoding="utf-8"))
+        if rr.get("tabela"):
+            fonte, rotulo = RR, f"round-robin completo ({len(rr['tabela'])} decks)"
     liga = json.loads(fonte.read_text(encoding="utf-8")) if fonte.is_file() else {"tabela": []}
     por_nome = {r["deck"]: r for r in liga.get("tabela", [])}
     print(f"fonte dos resultados: {rotulo} ({fonte.name})\n")
