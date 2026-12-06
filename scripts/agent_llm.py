@@ -7,10 +7,9 @@ Fluxo:
   3. pergunta ao LLM qual indice escolher;
   4. responde a pergunta.
 
-O LLM e o MiniMax (direto, sem passar pela API do opencode serve: o modelo
-default de la tem cota e o servidor ignora agent/model por prompt).
-Cada agente tem seu proprio contexto de conversa, para as decisoes nao se
-misturarem entre cadeiras.
+O LLM e o Ollama do PC de casa, com o modelo definido no `opencode.json`
+(agent `jogador`). Cada agente tem seu proprio historico de conversa, para as
+decisoes nao se misturarem entre cadeiras.
 
     python scripts/agent_llm.py --session sess-1 --seat 0 --nome Vren
 """
@@ -29,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_ctx  # noqa: E402
-from llm_minimax import ClienteMiniMax, ErroLLM  # noqa: E402
+from llm_ollama import ClienteOllama, ErroLLM  # noqa: E402
 
 SISTEMA = """\
 Voce joga Magic: The Gathering numa mesa Commander de 4 jogadores. Voce
@@ -123,8 +122,21 @@ def _blocos_json(texto: str) -> list[str]:
     return blocos
 
 
+def _resumir(lista: list[str], limite: int = 8) -> str:
+    """Primeiros N itens + '(+N)' para o resto."""
+    if not lista:
+        return "(vazio)"
+    if len(lista) <= limite:
+        return ", ".join(lista)
+    return ", ".join(lista[:limite]) + f" (+{len(lista) - limite})"
+
+
 def montar_prompt(ctx: dict[str, Any], nome: str) -> str:
-    """Monta o prompt: estado da mesa + pergunta + opcoes."""
+    """Monta o prompt: estado da mesa + pergunta + opcoes.
+
+    Curto de proposito: prompt longo faz o modelo raciocinar demais e
+    estourar o max_tokens (a resposta volta vazia).
+    """
     p = ctx.get("pergunta") or {}
     linhas = [
         f"Voce e {nome}. Turno {ctx.get('turno')}, fase {ctx.get('fase')}, "
@@ -134,11 +146,14 @@ def montar_prompt(ctx: dict[str, Any], nome: str) -> str:
     ]
     for s in ctx.get("mesa", []):
         tag = "SUA" if s.get("eu") else f"oponente seat{s.get('seat')}"
-        mao = ", ".join(s.get("mao") or []) if s.get("eu") else "(oculta)"
-        pers = ", ".join(s.get("tabuleiro") or []) or "(vazio)"
+        if s.get("eu"):
+            mao = _resumir(s.get("mao") or [], 12)
+        else:
+            mao = "(oculta)"
+        pers = _resumir(s.get("tabuleiro") or [], 8)
         linhas.append(
             f"  seat{s.get('seat')} [{tag}] vida={s.get('vida')} "
-            f"em_jogo={s.get('em_jogo')} | sua mao: {mao} | tabuleiro: {pers}"
+            f"em_jogo={s.get('em_jogo')} | mao: {mao} | tabuleiro: {pers}"
         )
     linhas += [
         "",
@@ -146,12 +161,12 @@ def montar_prompt(ctx: dict[str, Any], nome: str) -> str:
     ]
     extra = p.get("contexto") or {}
     if "hand" in extra:
-        nomes = [c.get("name") for c in extra["hand"] if c.get("name")]
-        linhas.append(f"  sua mao: {', '.join(nomes)}")
+        nomes = [f"{c.get('name')} ({c.get('current_pt')})" for c in extra["hand"] if c.get("name")]
+        linhas.append(f"  sua mao: {_resumir(nomes, 12)}")
     linhas.append("  OPCOES:")
     for o in p.get("opcoes") or []:
         linhas.append(f"    [{o.get('indice')}] {o.get('label')}")
-    linhas += ["", "Decida e responda so com JSON."]
+    linhas += ["", "Responda so com JSON."]
     return "\n".join(linhas)
 
 
@@ -164,7 +179,7 @@ def main() -> int:
     ap.add_argument("--log", default="")
     args = ap.parse_args()
 
-    llm = ClienteMiniMax()
+    llm = ClienteOllama()
 
     def registrar(msg: str) -> None:
         if args.log:

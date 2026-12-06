@@ -1,24 +1,29 @@
 """Mesa de 4 agentes LLM: cada cadeira e dirigida por um agente que decide
 com um LLM, olhando o estado do jogo.
 
+Arquitetura: UM processo, 4 "agentes" (um por cadeira). Isso e
+deliberado:
+
+  - a engine faz UMA pergunta por vez (o thread do jogo bloqueia esperando
+    a resposta), entao nao ha ganho em pedir ao LLM em paralelo; e o
+    provider degrada muito com chamadas simultaneas;
+  - cada agente tem seu proprio historico de conversa, entao as decisoes de
+    uma cadeira nao contaminam as outras.
+
 Para cada partida:
   1. cria a sessao com TODAS as cadeiras interativas (ninguem joga com a IA
      da engine -- a mesa e justa);
-  2. sobe um processo por cadeira (`agent_llm.py`), que espera a pergunta
-     da SUA cadeira e responde;
+  2. repete: espera a pergunta pendente, identifica a cadeira dela,
+     pergunta ao LLM daquele agente e responde;
   3. acompanha ate o fim e imprime o resultado.
 
     python scripts/agents_llm_table.py --mesa vren
     python scripts/agents_llm_table.py --mesa vren --games 3
-
-Cada agente tem sua propria sessao na API do opencode, entao as conversas
-nao se misturam.
 """
 
 from __future__ import annotations
 
 import argparse
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -27,18 +32,43 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import agent_ctx  # noqa: E402
+from agent_llm import SISTEMA, extrair_escolha, montar_prompt  # noqa: E402
 from agents_table import AGENTES, MESAS  # noqa: E402
 from card_forge_mcp.decks import resolve_deck  # noqa: E402
 from card_forge_mcp.session import close, create, state  # noqa: E402
+from llm_ollama import ClienteOllama, ErroLLM  # noqa: E402
 
-PY = sys.executable
-AGENTE = str(Path(__file__).resolve().parent / "agent_llm.py")
 DECK_ROOT = Path(r"C:\mtg32decks")
-TMP = Path(r"C:\Users\Italo\AppData\Local\Temp\opencode")
+
+
+class Agente:
+    """Um agente: uma cadeira, seu nome e seu historico de conversa."""
+
+    def __init__(self, seat: int, nome: str) -> None:
+        self.seat = seat
+        self.nome = nome
+        self.decisoes = 0
+        self.falhas = 0
+        self.vazios = 0
+        #: ultima troca (prompt, resposta) -- o LLM e stateless, entao
+        #: a "memoria" do agente e a conversa que reenviamos a cada decisao.
+        self.historico: list[str] = []
+
+    def prompt(self, ctx: dict[str, Any]) -> str:
+        base = montar_prompt(ctx, self.nome)
+        if not self.historico:
+            return base
+        return (
+            "Decisoes anteriores desta cadeira (contexto do jogo):\n"
+            + "\n".join(self.historico[-6:])
+            + "\n\n"
+            + base
+        )
 
 
 def jogar_partida(
-    nomes: list[str], decks: list[Any], clock: int, timeout_s: int
+    nomes: list[str], decks: list[Any], clock: int, timeout_s: int, log: Path | None
 ) -> dict[str, int]:
     """Joga uma partida com um agente LLM por cadeira."""
     s = create(
@@ -46,41 +76,17 @@ def jogar_partida(
         interactive_seats=list(range(len(decks))),
         fmt="Commander",
         clock_s=clock,
-        answer_timeout_s=90,
+        answer_timeout_s=120,
     )
     sid = s["session_id"]
     print(f"\nsessao {sid} -- {len(nomes)} agentes LLM, todas as cadeiras interativas")
 
-    procs: list[tuple[str, Path, Any]] = []
-    for seat, nome in enumerate(nomes):
-        log = TMP / f"agente_{nome}.log"
-        if log.exists():
-            log.unlink()
-        p = subprocess.Popen(
-            [
-                PY,
-                "-u",
-                AGENTE,
-                "--session",
-                sid,
-                "--seat",
-                str(seat),
-                "--nome",
-                nome,
-                "--log",
-                str(log),
-                "--max-decisoes",
-                "1200",
-            ]
-        )
-        procs.append((nome, log, p))
-        print(f"  seat{seat} {nome} (PID {p.pid})")
-
+    llm = ClienteOllama()
+    agentes = [Agente(i, n) for i, n in enumerate(nomes)]
     inicio = time.monotonic()
     resultado: dict[str, Any] = {}
     try:
         while time.monotonic() - inicio < timeout_s:
-            time.sleep(5)
             st = state(sid)
             if not st.get("ok"):
                 break
@@ -88,34 +94,86 @@ def jogar_partida(
             if est.get("status") != "running":
                 resultado = est.get("result") or {}
                 break
-            # se um agente morreu, os outros param de ter pergunta -> encerra
-            if all(p.poll() is not None for _, _, p in procs):
-                break
+            # acha a pergunta pendente e a cadeira dona dela
+            q = est.get("question")
+            if not q:
+                time.sleep(0.15)
+                continue
+            seat = q.get("seat")
+            agente = next((a for a in agentes if a.seat == seat), None)
+            if agente is None:
+                time.sleep(0.1)
+                continue
+
+            ctx = agent_ctx.contexto(sid, seat)
+            if not ctx.get("pergunta"):
+                time.sleep(0.1)
+                continue
+            p = ctx["pergunta"]
+            prompt = agente.prompt(ctx)
+            escolha: list[int] | None = None
+            for tokens in (2000, 4000):
+                try:
+                    texto = llm.perguntar(prompt, sistema=SISTEMA, max_tokens=tokens)
+                except ErroLLM as exc:
+                    agente.falhas += 1
+                    print(f"    [seat{seat}] LLM falhou: {str(exc)[:120]}")
+                    time.sleep(2.0)
+                    break
+                escolha = extrair_escolha(texto)
+                if escolha is not None:
+                    break
+                agente.vazios += 1
+                print(f"    [seat{seat}] resposta vazia (max_tokens={tokens})")
+            if escolha is None:
+                continue
+
+            n_opcoes = len(p.get("opcoes") or [])
+            validos = [i for i in escolha if 0 <= i < n_opcoes]
+            minimo = int(p.get("min") or 0)
+            maximo = p.get("max")
+            if len(validos) < minimo:
+                for i in range(n_opcoes):
+                    if len(validos) >= minimo:
+                        break
+                    if i not in validos:
+                        validos.append(i)
+            if maximo is not None:
+                validos = validos[: int(maximo)]
+            agent_ctx.responder(sid, int(p["id"]), validos)
+            agente.decisoes += 1
+            rotulos = [
+                str((p.get("opcoes") or [])[i].get("label")) for i in validos[:3] if i < n_opcoes
+            ]
+            linha = (
+                f"[seat{seat}] {agente.nome} {agente.decisoes}: {p.get('kind')} "
+                f"id={p.get('id')} -> {validos} {rotulos}"
+            )
+            print("    " + linha)
+            if log:
+                with open(log, "a", encoding="utf-8") as fh:
+                    fh.write(linha + "\n")
+            # historico curto: o que foi pedido e o que foi escolhido
+            agente.historico.append(
+                f"  {p.get('kind')}: {rotulos[:2]} -> escolhido {validos}"
+            )
+        est_final = (state(sid).get("state") or {})
     finally:
-        for _, _, p in procs:
-            if p.poll() is None:
-                p.terminate()
-        for _, _, p in procs:
-            try:
-                p.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                p.kill()
+        try:
+            close(sid)
+        except Exception:  # noqa: BLE001
+            pass
 
     print("\n--- decisoes por agente ---")
-    for nome, log, _ in procs:
-        if log.exists():
-            linhas = log.read_text(encoding="utf-8").splitlines()
-            decisoes = [x for x in linhas if "decisao " in x]
-            print(f"  {nome}: {len(decisoes)} decisoes")
-            for x in decisoes[-4:]:
-                print(f"      {x}")
-
-    st = state(sid)
-    est = st.get("state") or {}
-    print(f"\n=== resultado ({est.get('status')}, turno {est.get('turn')}) ===")
-    print(f"resultado: {est.get('result')}")
-    vencedor = (est.get("result") or {}).get("winner")
-    for x in est.get("seats", []):
+    for a in agentes:
+        print(
+            f"  {a.nome:<8} seat{a.seat}: {a.decisoes} decisoes, "
+            f"{a.vazios} respostas vazias, {a.falhas} falhas de rede"
+        )
+    print("\n=== resultado ===")
+    print(f"resultado: {resultado}")
+    vencedor = resultado.get("winner")
+    for x in (est_final.get("seats") or []):
         nome = next((n for n in nomes if n.lower() in str(x.get("name")).lower()), "?")
         marca = " <-- VENCEDOR" if x.get("name") == vencedor else ""
         if x.get("in_game") is False:
@@ -124,10 +182,16 @@ def jogar_partida(
             f"  seat{x.get('seat')} {nome:<8} vida={x.get('life'):<4} "
             f"permanentes={len(x.get('battlefield') or []):<3}{marca}"
         )
-    try:
-        close(sid)
-    except Exception:  # noqa: BLE001
-        pass
+    if vencedor:
+        for x in (est_final.get("seats") or []):
+            if x.get("name") == vencedor:
+                pers = sorted(
+                    f"{c.get('name')} ({c.get('current_pt')})"
+                    for c in (x.get("battlefield") or [])
+                )
+                print(f"\n  tabuleiro do vencedor ({len(pers)}):")
+                for pp in pers:
+                    print(f"    - {pp}")
     venceu = next((n for n in nomes if n.lower() in str(vencedor).lower()), None)
     return {venceu: 1} if venceu else {}
 
@@ -139,6 +203,7 @@ def main() -> int:
     ap.add_argument("--games", type=int, default=1)
     ap.add_argument("--clock", type=int, default=1200)
     ap.add_argument("--timeout", type=int, default=3600, help="segundos por partida")
+    ap.add_argument("--log", default="")
     args = ap.parse_args()
 
     nomes = args.decks or MESAS[args.mesa]
@@ -156,7 +221,9 @@ def main() -> int:
     for g in range(1, args.games + 1):
         if args.games > 1:
             print(f"\n{'=' * 70}\nPARTIDA {g}/{args.games}\n{'=' * 70}")
-        for agente, v in jogar_partida(nomes, decks, args.clock, args.timeout).items():
+        for agente, v in jogar_partida(
+            nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None
+        ).items():
             placar[agente] = placar.get(agente, 0) + v
     if args.games > 1:
         print(f"\n{'=' * 70}\nPLACAR ({args.games} partidas)\n{'=' * 70}")
