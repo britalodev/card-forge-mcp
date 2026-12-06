@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_ctx  # noqa: E402
 from agent_llm import extrair_escolha, montar_prompt, sistema_para  # noqa: E402
-from agents_table import AGENTES, MESAS  # noqa: E402
+from agents_table import AGENTES, MESAS, PLANOS  # noqa: E402
 from card_forge_mcp.decks import resolve_deck  # noqa: E402
 from card_forge_mcp.session import close, create, state  # noqa: E402
 from llm_ollama import ClienteOllama, ErroLLM  # noqa: E402
@@ -52,6 +52,8 @@ class Agente:
         self.nome = nome
         #: o arquetipo do deck vira a diretriz de estilo do prompt
         self.arquetipo = arquetipo
+        #: o plano do deck (do guia) entra no prompt de sistema
+        self.plano = PLANOS.get(nome, "")
         self.decisoes = 0
         self.falhas = 0
         self.vazios = 0
@@ -155,7 +157,9 @@ def jogar_partida(
             for tokens in (2000, 4000):
                 try:
                     texto = llm.perguntar(
-                        prompt, sistema=sistema_para(agente.arquetipo), max_tokens=tokens
+                        prompt,
+                        sistema=sistema_para(agente.arquetipo, agente.plano),
+                        max_tokens=tokens,
                     )
                 except ErroLLM as exc:
                     agente.falhas += 1

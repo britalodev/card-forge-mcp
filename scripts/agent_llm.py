@@ -87,12 +87,27 @@ ESTRATEGIAS: dict[str, str] = {
 }
 
 
-def sistema_para(arquetipo: str) -> str:
-    """Prompt de sistema com a diretriz do arquetipo (ou o generico)."""
+def sistema_para(arquetipo: str, plano: str = "") -> str:
+    """Prompt de sistema: instrucoes + diretriz do arquetipo + plano do deck.
+
+    O plano vem do guia do deck (secao 'Identidade e plano') e diz COMO
+    aquele deck deve ser pilotado. Sem ele, o agente so tem o rotulo
+    ('aggro') e joga de um jeito generico; com ele, joga o deck como o
+    guia manda.
+
+    O plano entra no prompt de SISTEMA (persistente: nao cresce a cada
+    decisao) e vem limitado a 400 caracteres, para o modelo local nao
+    raciocinar demais e estourar o max_tokens.
+    """
+    partes = [SISTEMA]
     estilo = ESTRATEGIAS.get((arquetipo or "").strip().lower())
-    if not estilo:
-        return SISTEMA
-    return SISTEMA + "\n\n" + estilo
+    if estilo:
+        partes.append(estilo)
+    if plano:
+        partes.append(
+            "PLANO DESTE DECK (do guia de como pilotar, siga):\n" + plano[:400]
+        )
+    return "\n\n".join(partes)
 
 
 def extrair_escolha(texto: str) -> list[int] | None:

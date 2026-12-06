@@ -3,135 +3,457 @@
   "decks": {
     "Obosh": {
       "pasta": "Obosh, the Preypiercer - Rakdos Commander 10",
-      "arquetipo": "aggro"
+      "arquetipo": "aggro",
+      "guia": "Obosh, the Preypiercer - Rakdos Commander 10.md",
+      "comandante": "Obosh, the Preypiercer",
+      "plano": "Agressao com menace e custo reduzido: magias baratas que o Obosh reduz e um tabuleiro de criaturas baratas que ele castiga. OBS: a parte de Companion do Obosh nao se aplica em Commander.",
+      "pilotar": [
+        "Agressão com menace e custo reduzido. O Obosh castiga qualquer fonte de dano de valor de mana ímpar.",
+        "Jogue cartas de 1-3 manas: o custo reduzido do Obosh é o que torna a agressão eficiente.",
+        "Cada criatura sua de MV ímpar é uma armadilha: se ele não pagar {1}, metade do dano volta para ele.",
+        "Crack the Earth remove o que ele invoca e ainda custa pouco."
+      ],
+      "arquetipo_manual": false
     },
     "Sarkhan": {
       "pasta": "Sarkhan the Masterless - Mono Red Commander 10",
-      "arquetipo": "aggro"
+      "arquetipo": "aggro",
+      "guia": "Sarkhan the Masterless - Mono Red Commander 10.md",
+      "comandante": "Sarkhan the Masterless",
+      "plano": "Planeswalkers que viram dragoes: o Sarkhan transforma planeswalkers em dragoes 4/4 voadores e cria dragoes com a ability -3. A agressao vermelha usa remocao instantanea e criaturas cheap.",
+      "pilotar": [
+        "Agressão com trample e haste. O Sarkhan transforma planeswalkers em dragões 4/4 e cria dragões com o -3.",
+        "O +1 só é forte com 2+ planeswalkers no tabuleiro; sem isso, considere o -3 ou mais criaturas.",
+        "Crash Through dá trample para tudo: é o botão de ataque com o resto do tabuleiro.",
+        "Remova o que ameaça te matar antes; suas criaturas são frágeis em 1-2 manas."
+      ],
+      "arquetipo_manual": false
     },
-    "ErthaJo": {
+    "Ertha": {
       "pasta": "Ertha Jo, Frontier Mentor - Boros Commander 10",
-      "arquetipo": "aggro"
+      "arquetipo": "aggro",
+      "guia": "Ertha Jo, Frontier Mentor - Boros Commander 10.md",
+      "comandante": "Ertha Jo, Frontier Mentor",
+      "plano": "Copia de habilidades: Ertha Jo copia qualquer habilidade ativada que aponte para uma criatura ou jogador, entao o deck usa criaturas com Haste, com melhorias de poder e com efeitos de combate. Agressao de Boros em corpo grande.",
+      "pilotar": [
+        "Copia de habilidades. Ertha Jo copia qualquer habilidade ativada que aponte para criatura ou jogador.",
+        "Ative uma vez e a copia faz o dobro: e o que transforma um equipamento barato em dano dobrado.",
+        "Equipped, ouras e ataques de primeira让人 - o deck inteiro cabe em 'ative, ative de novo'.",
+        "Voce nao depende do commander: as criaturas com haste e os equipamentos atacam de qualquer jeito."
+      ],
+      "arquetipo_manual": false
     },
     "Renata": {
       "pasta": "Renata, Called to the Hunt - Mono Green Commander 10",
-      "arquetipo": "aggro"
+      "arquetipo": "aggro",
+      "guia": "Renata, Called to the Hunt - Mono Green Commander 10.md",
+      "comandante": "Renata, Called to the Hunt",
+      "plano": "Contadores e criaturas grandes: a devocao verde vira poder da Renata, cada criatura que entra ja vem com um +1/+1 extra e a matilha de beasts com trample atropela o adversario. Uma copia de cada carta.",
+      "pilotar": [
+        "Contadores e matilha. A devocao vira o poder da Renata e toda criatura entra com um +1/+1 extra.",
+        "Cada turno de devocao aumenta sua tenacidade; os counters crescem mais rapido que a remocao do oponente.",
+        "Cada criatura que entra ja vem com um +1/+1: Renatas e a manopla, e os bichos grandes (Craw Wurm, Colossal Dreadmaw) sao os finalizadores.",
+        "Se perder a Renata, voce ainda tem devocao, counters e beasts com trample: o deck funciona sem ela."
+      ],
+      "arquetipo_manual": false
     },
     "Mizzix": {
       "pasta": "Mizzix of the Izmagnus - Izzet Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Mizzix of the Izmagnus - Izzet Commander 10.md",
+      "comandante": "Mizzix of the Izmagnus",
+      "plano": "Instantes e sorceries: cada magia cara aumenta os experience counters do Mizzix, e cada counter reduz o custo das proximas. Combo de remocao instantanea e finalizadores de R.",
+      "pilotar": [
+        "Instantes e sorceries. Cada magia cara da um experience counter ao Mizzix, e cada counter reduz o custo das proximas.",
+        "Cada carta de valor de mana 3+ que voce joga vira um counter: e o contador que faz as proximas sairem de 1-2 manas.",
+        "Test of Talents e Crippling Chill sao as respostas: a primeira ainda surveil, a segunda compra uma carta.",
+        "Dano direto e obrigatorio neste deck: sem ele, o Mizzix nao fecha partidas."
+      ],
+      "arquetipo_manual": false
     },
     "Kykar": {
       "pasta": "Kykar, Zephyr Awakener - Azorius Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Kykar, Zephyr Awakener - Azorius Commander 10.md",
+      "comandante": "Kykar, Zephyr Awakener",
+      "plano": "Motor de magias: cada magia nao-criatura que voce joga devolve uma criatura sua ao battlefield (blink) ou cria um Spirit 1/1 voador. Magias baratas de remocao e compra sao o combustivel; o blink recicla seus corpos.",
+      "pilotar": [
+        "Motor de magias. Kykar copia o efeito de cada magia nao-criatura: ou devolve uma criatura sua (blink) ou cria um Spirit 1/1 voador.",
+        "Magias baratas de remocao e compra sao o combustivel: cada uma delas vira um Spirit voador ou um ciclo de blink.",
+        "O blink da Kykar recicla criaturas com gatilho de 'sai do battlefield' - use-o para religar efeitos.",
+        "Se a Kykar sair, o deck continua porSpirit (tokens), remocao e compra."
+      ],
+      "arquetipo_manual": false
     },
     "Narset": {
       "pasta": "Narset, Jeskai Waymaster - Jeskai Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Narset, Jeskai Waymaster - Jeskai Commander 10.md",
+      "comandante": "Narset, Jeskai Waymaster",
+      "plano": "Jogue muitas magias: no fim do turno voce descarta a mao e compra o mesmo numero de magias que jogou no turno. Magias instantaneas e sorceries sao a moeda do deck.",
+      "pilotar": [
+        "Volume de magias. Narset compra uma carta por magia que voce jogou, se descartar a mao no fim do turno.",
+        "Jogue o maximo de magias possiveis: o descarte no fim do turno e o que paga a proxima rodada.",
+        "Conters (Countervailing Winds) e as magias de valor 3+ (Test of Talents) sao as cartas que valem mais no descarte.",
+        "Sem Narset, o deck ainda compra por cantrips - mas perde o turbo."
+      ],
+      "arquetipo_manual": false
     },
-    "PowerPack": {
+    "Power": {
       "pasta": "Power Pack - Four Color WURG Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Power Pack - Four Color WURG Commander 10.md",
+      "comandante": "Power Pack",
+      "plano": "Magias do cemiterio de graca: Power Pack expulsa do cemiterio um instantaneo/sorcery aleatorio e voce o lanca de graca no upkeep seguinte. Deck de magias instantaneas e sorceries caros com um finalizador de 4 cores.",
+      "pilotar": [
+        "Magias do cemiterio de graca. Power Pack expulsa um instantaneo/sorcery aleatorio do seu cemiterio e voce o lanca de graca no upkeep seguinte.",
+        "O ciclo: joga uma magia (ela vai para o cemiterio) -> no upkeep o Power Pack expulsa uma -> voce joga de graca.",
+        "Voce escolhe qual carta joga primeiro: as cheap alimentam o cemiterio, as caras sao o premio.",
+        "Sem o Power Pack, o deck ainda joga magias - mas perde o lance gratis."
+      ],
+      "arquetipo_manual": false
     },
     "Mishra": {
       "pasta": "Mishra, Eminent One - Grixis Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Mishra, Eminent One - Grixis Commander 10.md",
+      "comandante": "Mishra, Eminent One",
+      "plano": "No inicio do combate, a Mishra copia um artefato nao-criatura seu como um Construct 4/4 com haste. Cada artefato no tabuleiro vira um corpo por turno: o enxame de 4/4 resolve a partida antes do oponente reagir.",
+      "pilotar": [
+        "Fabrica de artefatos. No inicio do combate, a Mishra copia um artefato nao-criatura seu como um Construct 4/4 com haste.",
+        "Cada artefato no tabuleiro vira um 4/4 por turno: o enxame resolve antes do oponente reagir.",
+        "Copie Pithing Needle ou Etched Champion: o Construct 4/4 tambem executa o efeito da artefato original.",
+        "Se a Mishra sair, o deck ainda e de artefatos, copia de artefato (Chrome Replicator) e trampolim de dano."
+      ],
+      "arquetipo_manual": false
     },
-    "JanJansen": {
+    "Jan": {
       "pasta": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "midrange",
+      "guia": "Jan Jansen, Chaos Crafter - Mardu Commander 10.md",
+      "comandante": "Jan Jansen, Chaos Crafter",
+      "plano": "Artefatos baratos e tesouros: todo artefato jogado pode virar compra (Jan), e sacrificar artefato gera tesouros e tokens de Construct. Materiais como Phyrexian Walker e Construct sao o coracao do deck.",
+      "pilotar": [
+        "Artefatos e tesouros. Cada artefato jogado pode virar compra (Jan) e sacrificar artefato gera tesouros e Constructs.",
+        "Reckless Lackey e Sticky Fingers (1 de mana) sao as cartas que mais rendem: compra + tesouro + construct.",
+        "Oni-Cult Anvil transforma artefato em mana e Brass Secretary transforma um corpo em uma carta: e assim que a Jan vira motor.",
+        "O plano sem a Jan e o mesmo: artefatos cheap, tesouros e Constructs no lugar."
+      ],
+      "arquetipo_manual": false
     },
     "Clara": {
       "pasta": "Clara Oswald - Colorless Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "midrange",
+      "guia": "Clara Oswald - Colorless Commander 10.md",
+      "comandante": "Clara Oswald",
+      "plano": "Incolorado total: artefatos, equipamentos e tokens de artefato; Clara Oswald escolhe uma cor antes da partida (a lista e incolorada, entao qualquer cor serve). Deck de artefatos com producao de mana e finalizadores colorless.",
+      "pilotar": [
+        "Incolorado total. Artefatos, equipamentos e tokens de artefato; Clara Oswald escolhe uma cor antes da partida (a lista e incolorada, entao a cor escolhida nao muda a legalidade).",
+        "Chrome Replicator copia um artefato por upkeep: o tabuleiro dobra sozinho.",
+        "Prophetic Prism e a fonte de mana: compensa 2 de mana por compra.",
+        "Sem a Clara, o deck ainda e uma maquina de artefatos - so perde a escolha de cor no menu."
+      ],
+      "arquetipo_manual": false
     },
     "Sidar": {
       "pasta": "Sidar Jabari of Zhalfir - Esper Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "tempo",
+      "guia": "Sidar Jabari of Zhalfir - Esper Commander 10.md",
+      "comandante": "Sidar Jabari of Zhalfir",
+      "plano": "Cavalaria: a Sidar e Eminence - atacar com Cavaleiros (e com ela) compra uma carta e descarta uma. O deck empilha Cavaleiros brancos, azuis e pretos com first strike e flying, e o ritmo de cartas sustenta o ataque.",
+      "pilotar": [
+        "Cavalaria. Sidar e Eminence: atacar com Cavaleiros (e com ela) compra uma carta e descarta uma. O deck empilha Cavaleiros com first strike e flying.",
+        "Cada Cavaleiro que ataca e uma compra: manter o ataque constante e o que sustenta o deck.",
+        "First strike + Cavaleiros = remove os blockers antes deles ferirem.",
+        "Se a Sidar sair, o deck ainda e de Cavaleiros com first strike, remocao e compra."
+      ],
+      "arquetipo_manual": false
     },
     "Thalia": {
       "pasta": "Thalia, the Survivor - Mono White Commander 10",
-      "arquetipo": "tempo"
+      "arquetipo": "control",
+      "guia": "Thalia, the Survivor - Mono White Commander 10.md",
+      "comandante": "Thalia, the Survivor",
+      "plano": "Estase e lifegain: auras que travam criaturas alheias, lifelink da Thalia (que ainda taxa as magias nao-criatura do oponente) e um finalizador aereo. O deck constroi por negacao, compra pelo lifelink e bate com anjos.",
+      "pilotar": [
+        "Estase e lifegain. As auras travam o oponente e o lifelain da Thalia compra tempo e vida ao mesmo tempo.",
+        "Você não precisa de dano: precisa que o oponente não ataque.",
+        "A Thalia taxa as magias não-criatura do oponente em {1} - isso atrasa o clock de decks de remoção e de cartas caras.",
+        "Ganhe pela remoção cumulativa: cada wipe/remoção que resolve devolve um turno para você."
+      ],
+      "arquetipo_manual": false
     },
     "Sengir": {
       "pasta": "Sengir, the Dark Baron - Mono Black Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "control",
+      "guia": "Sengir, the Dark Baron - Mono Black Commander 10.md",
+      "comandante": "Sengir, the Dark Baron",
+      "plano": "Dreno e carnificina: cada criatura que morre - sua ou do oponente - coloca dois contadores +1/+1 no Sengir, e o deck multiplica as mortes com ressurreicao de cemiterio. Vence por dreno e por um corpo que cresce sem parar.",
+      "pilotar": [
+        "Carnificina. Cada criatura que morre - sua ou do oponente - poe dois +1/+1 no Sengir.",
+        "Planeje uma morte por turno, mesmo que seja a sua criatura mais fraca: metade do seu poder vem do tabuleiro alheio.",
+        "O dreno vem do Kheru Bloodsucker (corpos com toughness 4+), do Blood Host (morre -> cada oponente perde 1 vida) e do Bloodhunter Bat (2 de vida por entrada).",
+        "Se remover o Sengir, voce ainda drena: o plano e o ciclo de mortes, nao o vampiro."
+      ],
+      "arquetipo_manual": false
     },
     "Vren": {
       "pasta": "Vren, the Relentless - Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "midrange",
+      "comandante": "Vren, the Relentless",
+      "arquetipo_manual": false
     },
     "Tetsuko": {
       "pasta": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "aggro",
+      "guia": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10.md",
+      "comandante": "Tetsuko Umezawa, Fugitive",
+      "plano": "Evasao total: com a Tetsuko, toda criatura sua com 1 de poder ou resistenca nao pode ser bloqueada. O deck empilha bichos 1/1 baratos, compra cartas e remove as criaturas que te ameaçam, e vence pelo volume do que nao da para travar.",
+      "pilotar": [
+        "Evasao total. Com a Tetsuko, tudo que voce controla com 1 de poder ou resistencia nao pode ser bloqueado: o deck empilha bichos 1/1 baratos e ataca com confianca.",
+        "Cada 1/1 que voce joga e um bloco que o oponente nao consegue travar - ele precisa de flying ou de remocao.",
+        "Compre cartas, nao criaturas: seuoplan e volume, e remover o que te amaca antes do combate.",
+        "Se a Tetsuko cair, o plano continua: seus bichos pequenos somem de cena, mas a remocao e a compra nao."
+      ],
+      "arquetipo_manual": false
     },
     "Dina": {
       "pasta": "Dina, Soul Steeper - Golgari Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "control",
+      "guia": "Dina, Soul Steeper - Golgari Commander 10.md",
+      "comandante": "Dina, Soul Steeper",
+      "plano": "Sacrificar para drenar: Dina cresce ao sacrificar criaturas e cada vida que voce ganha drena o oponente; zumbis e tokens de charnel, e um finalizador de vida.",
+      "pilotar": [
+        "Sacrifício e dreno. Dina cresce ao sacrificar criaturas e cada vida ganha drena o oponente.",
+        "Sacrifique o corpo grande na Dina: ela absorve o poder dele (X = poder da sacrificada).",
+        "Kheru Bloodsucker converte a morte de um corpo com toughness 4+ em 2 de dano por oponente.",
+        "Se perder a Dina, o deck ainda drena por lifegain e por sacrifício."
+      ],
+      "arquetipo_manual": false
     },
     "Firja": {
       "pasta": "Firja, Judge of Valor - Orzhov Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "midrange",
+      "guia": "Firja, Judge of Valor - Orzhov Commander 10.md",
+      "comandante": "Firja, Judge of Valor",
+      "plano": "Vida e escolha: a cada segundo feitiço da rodada Firja filtra o topo do baralho e o lifelink dela constroi o tabuleiro; tokens de soldado e anjos com vida. AtWear,_attrition.",
+      "pilotar": [
+        "Vida e escolha. Firja filtra o topo do baralho a cada segundo feitiço e dá lifelink; tokens de Soldado dão volume.",
+        "A segunda magia da rodada vira um filtro de três cartas: nunca desperdice o gatilho da Firja.",
+        "Rank Officer cresce 1/1 por Soldado que você controla: tokens viram poder real.",
+        "O lifelink da Firja e dos Soldados é a sua guerra; contra aggro, a vida é a defesa."
+      ],
+      "arquetipo_manual": false
     },
     "Oona": {
       "pasta": "Oona, Queen of the Fae - Dimir Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "tempo",
+      "guia": "Oona, Queen of the Fae - Dimir Commander 10.md",
+      "comandante": "Oona, Queen of the Fae",
+      "plano": "Exilia o topo do baralho do oponente e voce escolhe a cor: cada carta da cor escolhida vira uma faerie 1/1 voadora. Deck de magias baratas, faeries e interacao; voce remove as cartas caras dele da mao dele e bate com o que ele te deu.",
+      "pilotar": [
+        "Exilio e faeries. A Oona expulsa o topo do baralho do oponente e, para cada carta da cor que voce escolher, cria uma faerie 1/1 voadora.",
+        "Exilie a cor que ele mais usa: voce tira a carta cara dele da mao e ganha faeries de graca.",
+        "Magias de 1-2 manas sao o motor: quantas mais, mais faeries e mais cartas fora do baralho dele.",
+        "Se a Oona sair, o deck ainda e de evasiao, remocao e compra."
+      ],
+      "arquetipo_manual": false
     },
     "Teneb": {
       "pasta": "Teneb, the Harvester - Three Color WBG Commander 10",
-      "arquetipo": "control"
+      "arquetipo": "midrange",
+      "guia": "Teneb, the Harvester - Three Color WBG Commander 10.md",
+      "comandante": "Teneb, the Harvester",
+      "plano": "Reanimacao: cada dano de combate da Teneb pode trazer uma criatura do cemiterio de volta. O deck tem combustivel (sacrificio e mortes) e corpos grandes para reviver; vence pelo enxame de corpos voadores.",
+      "pilotar": [
+        "Reanimacao. Cada dano de combate da Teneb pode trazer uma criatura do cemiterio de volta ao battlefield.",
+        "Sacrifique suas criaturas cheap: cada uma e uma carta que volta como corpo grande.",
+        "O que volta precisa valer a mana: reviva Colossal Dreadmaw, Siege Mastodon, Grave Titan, Iron Giant e Thundering Spineback, nao cartas de 1 mana.",
+        "Se a Teneb cair, o deck ainda tem sacinagem, valor de cemiterio e os corpos grandes que voce reanimou."
+      ],
+      "arquetipo_manual": false
     },
     "Tocasia": {
       "pasta": "Tocasia, Dig Site Mentor - Bant Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Tocasia, Dig Site Mentor - Bant Commander 10.md",
+      "comandante": "Tocasia, Dig Site Mentor",
+      "plano": "Motores de valor: contadores +1/+1, surveil, criaturas que se desdobram (untap) e uma curva de cartas que devolvem mais cartas do que custam. Vence com uma avalanche de criaturas grandes.",
+      "pilotar": [
+        "Motores de valor. Contadores +1/+1, surveil em tudo e criaturas que se desdobram.",
+        "Cada criatura que voce joga surveil 1 de graca (Tocasia): a mao melhora sozinha.",
+        "Eyes of Gitaxias filtra o topo do baralho e Aggressive Biomancy copia sua melhor criatura em tokens: e o motor de valor.",
+        "Contadores + vigilancia = um motor que funciona mesmo sem a Tocasia."
+      ],
+      "arquetipo_manual": false
     },
     "Omnath": {
       "pasta": "Omnath, Locus of the Roil - Temur Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Omnath, Locus of the Roil - Temur Commander 10.md",
+      "comandante": "Omnath, Locus of the Roil",
+      "plano": "Terrenos como criaturas: landfall de Omnath, Elementais com +1/+1, compra com 8 terrenos no tabuleiro e ramp agressivo. Deck de terra e de mana.",
+      "pilotar": [
+        "Terrenos como criaturas. Landfall do Omnath, Elementais com +1/+1 e compra com 8 terrenos no tabuleiro.",
+        "Cada terreno que entra põe um +1/+1 num Elemental seu: o tabuleiro cresce sozinho.",
+        "Acelere para 8 terrenos: a partir daí, cada turno é compra + remoção.",
+        "Sem o Omnath, o deck ainda tem landfall (Akoum Stonewaker), ramp e Elementais com trample."
+      ],
+      "arquetipo_manual": false
     },
     "Raggadragga": {
       "pasta": "Raggadragga, Goreguts Boss - Gruul Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Raggadragga, Goreguts Boss - Gruul Commander 10.md",
+      "comandante": "Raggadragga, Goreguts Boss",
+      "plano": "Mana-ability e valor de mana alto: o Raggadragga da +2/+2 a qualquer criatura sua com habilidade de mana e destapa quando ela ataca, e sempre que voce joga uma magia de 7 ou mais de mana uma criatura sua ganha +7/+7 e trample. O deck empilha criaturas com habilidade de mana, ramp agressivo e uma carta de 7+ para fechar a partida de uma vez.",
+      "pilotar": [
+        "Mana-ability e valor de mana. O Raggadragga da +2/+2 a toda criatura sua com habilidade de mana e a destapa quando ela ataca.",
+        "Cada criatura com habilidade de mana e um corpo pumped e um tap livre: por isso o deck usa Llanowar Elves e Satyr Hedonist.",
+        "A win condition e o gatilho de 7 ou mais de mana: Rite of Ruin e a carta de 7+ que voce joga para dar +7/+7 e trample a uma criatura.",
+        "Rite of Ruin tambem e o wipe: cada jogador sacrifica um artefato, uma criatura e uma terra - limpe a mesa antes de atacar."
+      ],
+      "arquetipo_manual": false
     },
     "Samut": {
       "pasta": "Samut, the Driving Force - Naya Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "aggro",
+      "guia": "Samut, the Driving Force - Naya Commander 10.md",
+      "comandante": "Samut, the Driving Force",
+      "plano": "Velocidade: Samut da haste, first strike e rampa de 1 mana (speed), e cada ponto de velocidade acelera a mesa. Deck de criaturas cheap com apoio de Naya.",
+      "pilotar": [
+        "Velocidade. Samut da haste, first strike e vigilancia, e a speed sobe a cada vida que o oponente perde.",
+        "Mais speed = outras criaturas +X/+0 e magias mais baratas: ataque cedo e cresca a cada vida que o oponente perde.",
+        "Nef-Crop Entangler (trample + haste) e Thundering Chariot sao a segunda velocidade.",
+        "Quaketusk Boar e os corpos grandes ganham trample da haste: ataque antes que a remocao chegue."
+      ],
+      "arquetipo_manual": false
     },
     "Tazri": {
       "pasta": "Tazri, Stalwart Survivor - Five Color Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Tazri, Stalwart Survivor - Five Color Commander 10.md",
+      "comandante": "Tazri, Stalwart Survivor",
+      "plano": "Cada criatura sua vira uma rocha de mana das cores dela: o deck usa criaturas e equipamentos com habilidade ativada para gerar mana de qualquer cor, e o Tazri ainda cava o baralho procurando criaturas com habilidades ativadas. Cinco cores com mana organica.",
+      "pilotar": [
+        "Mana organica. Cada criatura sua vira uma rocha de mana das cores dela - o deck usa criaturas e equipamentos com habilidade ativada para gerar mana de qualquer cor.",
+        "Tazri tambem cava o baralho: ele busca criaturas com habilidades ativadas, que sao exatamente as suas rochas de mana.",
+        "Cinco cores com mana organica: cada cor tem sua criatura de mana, e o resto do deck paga o preco em reanimacao/equipamento.",
+        "Se o Tazri sair, as criaturas continuam sendo as suas rochas de mana: o plano nao depende dele."
+      ],
+      "arquetipo_manual": false
     },
     "Yidris": {
       "pasta": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10.md",
+      "comandante": "Yidris, Maelstrom Wielder",
+      "plano": "Cascade: magias baratas que cascateam em jogadas grandes; Yidris da cascata as magias que voce joga depois de causar dano de combate. Deck de midrange com finalizadores de trample.",
+      "pilotar": [
+        "Cascade. Depois de causar dano de combate, as magias que voce joga ganham cascade.",
+        "Ataque com trample para ligar o gatilho e jogue cartas de 1 mana: elas cascateiam.",
+        "Unravel devolve a carta do oponente e cascateia: remocao e valor na mesma jogada.",
+        "Sem o Yidris, o deck ainda tem cartas de 1-2 manas, mas perde a cascata."
+      ],
+      "arquetipo_manual": false
     },
-    "MoonGirl": {
+    "Moon": {
       "pasta": "Moon Girl and Devil Dinosaur - Simic Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Moon Girl and Devil Dinosaur - Simic Commander 10.md",
+      "comandante": "Moon Girl and Devil Dinosaur",
+      "plano": "A Virgem Lua vira 6/6 com trample assim que voce compra a segunda carta do turno; artefatos dao cartas, contadores dao poder e a curva e toda de cartas de 1-3 manas.",
+      "pilotar": [
+        "Tokens e contadores. A Lua vira 6/6 com trample assim que vocÃª compra a segunda carta do turno.",
+        "Cada artefato que vocÃª joga compra uma carta - e com a Lua, cada compra vira um 6/6 pronto.",
+        "Aartifacts cheap (Case of the Filched Falcon) sÃ£o a base: 1 de mana por corpo.",
+        "O deck funciona sem a Lua: o volume de tokens e a devoÃ§Ã£o ainda fecham o jogo."
+      ],
+      "arquetipo_manual": false
     },
     "Cadira": {
       "pasta": "Cadira, Caller of the Small - Selesnya Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Cadira, Caller of the Small - Selesnya Commander 10.md",
+      "comandante": "Cadira, Caller of the Small",
+      "plano": "Tokens e trample: Cadira cria um coelho 1/1 por token que voce controla sempre que causa dano, e o deck empilha tokens de elfos, batedores e bichos com trample. Vence com a matilha, nao com uma carta grande.",
+      "pilotar": [
+        "Tokens e trample. Cadira cria um coelho 1/1 por token que voce controla sempre que causa dano de combate.",
+        "O plano e a matilha, nao uma carta grande: cada token que voce tem e um coelho a mais no fim do combate.",
+        "Alta spire artisan e os elfos com trample (Battering Krasis) sao os corpos que atravessam o bloqueio.",
+        "Se a Cadira sair, voce ainda tem tokens, trample e uma fila de elfos que cresce a cada turno."
+      ],
+      "arquetipo_manual": false
     },
     "Breya": {
       "pasta": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Breya, Etherium Shaper - Four Color WUBR Commander 10.md",
+      "comandante": "Breya, Etherium Shaper",
+      "plano": "Thopters e sacrificios: Breya cria dois Thopters voadores e sacrificar dois artefatos gera dano, limpa o tabuleiro (-4/-4) ou ganha 5 de vida. Deck de artefatos coloridos.",
+      "pilotar": [
+        "Thopters e sacrificios. Breya cria dois Thopters voadores e sacrificar dois artefatos gera dano, limpa o tabuleiro (-4/-4) ou ganha 5 de vida.",
+        "Cada artefato no tabuleiro e uma materia-prima: Thopter Foundry gera Thopters, Oni-Cult Anvil gera mana.",
+        "Thopter Foundry e Oni-Cult Anvil sao a engrenagem: Thopters voadores e mana de artefato.",
+        "Sem a Breya, o deck ainda e de artefatos coloridos, Thopters e sacrificios."
+      ],
+      "arquetipo_manual": false
     },
     "Alela": {
       "pasta": "Alela, Artful Provocateur - Three Color WUB Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Alela, Artful Provocateur - Three Color WUB Commander 10.md",
+      "comandante": "Alela, Artful Provocateur",
+      "plano": "Tres cores (branco, azul, preto): Alela cria tokens de faerie voadora a cada artefato ou encantamento, e o deck combina artefatos, encantamentos e controle com ramp barato.",
+      "pilotar": [
+        "Tres cores (WUB). Alela cria um token de faerie voadora a cada artefato ou encantamento que você joga.",
+        "Clue token é artefato: investigue e você ganha uma faerie de graça.",
+        "Eyes of Gitaxias + artefatos cheap: mais artefatos = mais faeries = mais bloqueio.",
+        "O plano sem a Alela: o mesmo painel de artefatos e auras, com menos blockers voadores."
+      ],
+      "arquetipo_manual": false
     },
     "Anafenza": {
       "pasta": "Anafenza, the Foremost - Three Color WBG Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Anafenza, the Foremost - Three Color WBG Commander 10.md",
+      "comandante": "Anafenza, the Foremost",
+      "plano": "Contadores + exilacao: Anafenza da +1/+1 por ataque e manda o cemiterio do oponente para o exilio, entao o deck de longe e contadores, elfos, alcateia de beasts e um finalizador de exilacao.",
+      "pilotar": [
+        "Contadores e exilação. Anafenza dá +1/+1 por ataque e manda o cemitério do oponente para o exílio.",
+        "Atacar a Anafenza é o crescimento: cada ataque é um +1/+1 permanente em outra criatura sua.",
+        "A exilação quebra a ressurreição do oponente (Disa, Tarmogoyf, value de cemitério).",
+        "Sem a Anafenza, os contadores e o lifegain ainda sustentam o deck."
+      ],
+      "arquetipo_manual": false
     },
     "Disa": {
       "pasta": "Disa the Restless - Jund Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Disa the Restless - Jund Commander 10.md",
+      "comandante": "Disa the Restless",
+      "plano": "Lhurgoyfs e tokens de Tarmogoyf: Disa traz Lhurgoyfs de volta do cemiterio e cria tokens quando voce causa dano de combate, entao o deck e dominado por mutantes e um finalizador de dragao.",
+      "pilotar": [
+        "Mutantes. Disa traz Lhurgoyfs de volta do cemitério e cria tokens de Tarmogoyf quando você causa dano de combate.",
+        "Cada dano de combate cria um Tarmogoyf: atacar é um gerador de corpos.",
+        "Altar of the Goyf dá +1/+1 aos Lhurgoyfs por tipo de criatura no cemitério.",
+        "Sem a Disa, os Lhurgoyfs ainda crescem com o cemitério e o beatdown continua funcionando."
+      ],
+      "arquetipo_manual": false
     },
     "Sin": {
       "pasta": "Sin, Spira's Punishment - Sultai Commander 10",
-      "arquetipo": "midrange"
+      "arquetipo": "midrange",
+      "guia": "Sin, Spira's Punishment - Sultai Commander 10.md",
+      "comandante": "Sin, Spira's Punishment",
+      "plano": "A Sin copia um permanent do seu cemiterio a cada entrada ou ataque - e copia terras, o que a transforma num motor de mana. Deck de cemiterio: sacrifique, devolva e ganhe com copias de corpos e de terrenos.",
+      "pilotar": [
+        "Copias do cemiterio. Sin copia um permanent do seu cemiterio a cada entrada ou ataque - e copia terras, virando motor de mana.",
+        "O que voce sacrifica vira copia: alimente o cemiterio com criaturas que voce quer copiar.",
+        "Copiar terreno e o truque: cada terra copiada e mana nao-reatada.",
+        "Se a Sin cair, o deck ainda tem sacinagem e valor de cemiterio."
+      ],
+      "arquetipo_manual": false
     }
   },
   "mesas": {
@@ -163,7 +485,7 @@
       "Narset",
       "Mizzix",
       "Kykar",
-      "PowerPack"
+      "Power"
     ],
     "terreno": [
       "Omnath",
@@ -174,12 +496,12 @@
     "artefato": [
       "Breya",
       "Clara",
-      "JanJansen",
+      "Jan",
       "Mishra"
     ],
     "tokens": [
       "Cadira",
-      "MoonGirl",
+      "Moon",
       "Alela",
       "Renata"
     ],
@@ -192,7 +514,7 @@
     "agressao": [
       "Obosh",
       "Sarkhan",
-      "ErthaJo",
+      "Ertha",
       "Renata"
     ],
     "contra": [

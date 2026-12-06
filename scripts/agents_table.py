@@ -57,11 +57,19 @@ MESAS_PADRAO: dict[str, list[str]] = {
 }
 
 
-def _carrega_config() -> tuple[dict[str, tuple[str, str]], dict[str, list[str]]]:
-    """Le o mesas.json; sem ele, usa os padroes embutidos."""
+def _carrega_config() -> tuple[
+    dict[str, tuple[str, str]], dict[str, list[str]], dict[str, str]
+]:
+    """Le o mesas.json; sem ele, usa os padroes embutidos.
+
+    Devolve (agentes, mesas, planos): o plano de cada deck (o texto do
+    guia) vai no prompt do LLM, para o agente jogar o deck como o guia
+    manda em vez de interpretar so o rotulo do arquetipo.
+    """
     fallback = (
         dict(AGENTES_PADRAO),
         {k: list(v) for k, v in MESAS_PADRAO.items()},
+        {},
     )
     if not CONFIG_PATH.exists():
         return fallback
@@ -71,22 +79,27 @@ def _carrega_config() -> tuple[dict[str, tuple[str, str]], dict[str, list[str]]]
         return fallback
 
     agentes: dict[str, tuple[str, str]] = {}
+    planos: dict[str, str] = {}
     for nome, spec in (dados.get("decks") or {}).items():
         if isinstance(spec, str):
             pasta, arq = spec, "midrange"
+            plano = ""
         else:
             pasta = spec.get("pasta") or nome
             arq = (spec.get("arquetipo") or "midrange").lower()
+            plano = (spec.get("plano") or "").strip()
         agentes[nome] = (pasta, arq)
+        if plano:
+            planos[nome] = plano
     if not agentes:
         return fallback
 
     mesas = {m: list(ag) for m, ag in (dados.get("mesas") or {}).items()}
-    return agentes, mesas or fallback[1]
+    return agentes, mesas or fallback[1], planos
 
 
 #: nome do agente -> (pasta do deck, arquetipo)
-AGENTES, MESAS = _carrega_config()
+AGENTES, MESAS, PLANOS = _carrega_config()
 
 #: cartas de terra / fixas (base de mana)
 TERRAS = (
