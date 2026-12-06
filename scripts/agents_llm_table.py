@@ -77,8 +77,8 @@ def jogar_partida(
     clock: int,
     timeout_s: int,
     log: Path | None,
-    partidas: list[dict[str, Any]] | None = None,
     parar_path: Path | None = None,
+    info: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Joga uma partida com um agente LLM por cadeira."""
     s = create(
@@ -100,18 +100,39 @@ def jogar_partida(
 
     signal.signal(signal.SIGTERM, _parar)
     inicio = time.monotonic()
+    est_final: dict[str, Any] = {}
     resultado: dict[str, Any] = {}
+    #: ultimo estado lido com sucesso -- se a sessao sumir do bridge, o
+    #: resultado ainda pode ser recuperado daqui.
+    ultimo_est: dict[str, Any] = {}
+    #: o jogo terminou sem resultado (empate/erro)
+    sem_resultado = False
+    interrompida_local = False
     try:
         while time.monotonic() - inicio < timeout_s:
             if _deve_parar(parar_path):
                 print("    parada pedida: encerrando a partida")
+                interrompida_local = True
                 break
             st = state(sid)
             if not st.get("ok"):
+                # A sessao sumiu do bridge (o state file pode ter sido
+                # reescrito por outro bridge). Guarda o ultimo estado bom
+                # para nao perder o resultado.
+                erro = str(st.get("error") or "sem ok")
+                print(
+                    f"    sessao indisponivel ({erro}); ultimo estado: "
+                    f"turno={ultimo_est.get('turn')} "
+                    f"status={ultimo_est.get('status')}"
+                )
+                resultado = ultimo_est.get("result") or {}
+                sem_resultado = not resultado
                 break
             est = st.get("state") or {}
+            ultimo_est = est
             if est.get("status") != "running":
                 resultado = est.get("result") or {}
+                sem_resultado = not resultado
                 break
             # acha a pergunta pendente e a cadeira dona dela
             q = est.get("question")
@@ -178,14 +199,24 @@ def jogar_partida(
             agente.historico.append(
                 f"  {p.get('kind')}: {rotulos[:2]} -> escolhido {validos}"
             )
-        est_final = (state(sid).get("state") or {})
+        try:
+            est_final = (state(sid).get("state") or {})
+        except Exception:  # noqa: BLE001
+            est_final = ultimo_est or {}
+    except KeyboardInterrupt:
+        interrompida_local = True
+        raise
     finally:
         try:
             close(sid)
         except Exception:  # noqa: BLE001
             pass
-        if partidas is not None:
-            partidas.append({"partida": len(partidas) + 1, "interrompida": True})
+        if info is not None:
+            # quem monta a entrada da partida e o caller (que sabe o
+            # resultado); aqui so dizemos COMO a partida terminou.
+            info["interrompida"] = interrompida_local
+            info["sem_resultado"] = sem_resultado
+            info["resultado"] = resultado
 
     print("\n--- decisoes por agente ---")
     for a in agentes:
@@ -268,20 +299,27 @@ def main() -> int:
             if args.games > 1:
                 print(f"\n{'=' * 70}\nPARTIDA {g}/{args.games}\n{'=' * 70}")
             antes = dict(placar)
+            info: dict[str, Any] = {}
             for agente, v in jogar_partida(
                 nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None,
-                partidas, parar_path,
+                parar_path,
+                info,
             ).items():
                 placar[agente] = placar.get(agente, 0) + v
-            partidas.append(
-                {
-                    "partida": g,
-                    "placar_acumulado": dict(placar),
-                    "ganhou_nesta": sorted(
-                        a for a in nomes if placar.get(a, 0) > antes.get(a, 0)
-                    ),
-                }
-            )
+            entrada: dict[str, Any] = {
+                "partida": g,
+                "placar_acumulado": dict(placar),
+                "ganhou_nesta": sorted(
+                    a for a in nomes if placar.get(a, 0) > antes.get(a, 0)
+                ),
+            }
+            if info.get("interrompida"):
+                entrada["interrompida"] = True
+            if info.get("sem_resultado"):
+                entrada["sem_resultado"] = True
+            if info.get("resultado"):
+                entrada["resultado"] = info["resultado"]
+            partidas.append(entrada)
     except KeyboardInterrupt:
         interrompida = True
         print("\ninterrompido a pedido")

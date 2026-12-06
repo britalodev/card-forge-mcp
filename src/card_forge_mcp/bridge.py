@@ -13,6 +13,7 @@ import logging
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any, Iterator
@@ -155,18 +156,33 @@ class Bridge:
             return None
         return payload
 
-    def running(self) -> bool:
-        """True se há um bridge vivo respondendo."""
-        state = self._read_state()
-        if not state:
-            return False
-        try:
-            self.call("health", {}, timeout=5.0)
-            self._port = int(state["port"])
-            self._token = state["token"]
-            return True
-        except Exception:
-            return False
+    def running(self, retries: int = 3, timeout: float = 20.0) -> bool:
+        """True se há um bridge vivo respondendo.
+
+        O health check tem de ser tolerante: o RPC do bridge pode estar
+        ocupado (varias decisoes de jogo em fila) e responder devagar. Com
+        timeout curto, o cliente concluia que o bridge tinha morrido e subia
+        OUTRO -- que sobrescreve o state file e faz as partidas em curso
+        sumirem. Por isso: varias tentativas, timeout generoso e, a cada
+        tentativa, o state file e relido (assim o cliente acompanha o bridge
+        atual se ele trocou de porta).
+        """
+        for attempt in range(max(1, retries)):
+            state = self._read_state()
+            if not state:
+                return False
+            # relê a porta/token: se o bridge trocou, o cliente acompanha
+            self._port = None
+            self._token = None
+            try:
+                self.call("health", {}, timeout=timeout)
+                self._port = int(state["port"])
+                self._token = state["token"]
+                return True
+            except Exception:
+                if attempt < retries - 1:
+                    time.sleep(1.0)
+        return False
 
     def available(self) -> bool:
         """Bridge utilizável agora (vivo) ou pronto para subir (jar presente)."""
@@ -191,6 +207,17 @@ class Bridge:
                 return
             self._start_locked(timeout_s)
 
+    def _refrescar_lock(self) -> None:
+        """Mantem o mtime do lock fresco enquanto o bridge estiver no ar."""
+        while getattr(self, "_lock_alive", False):
+            caminho = getattr(self, "_lock_path", None)
+            if caminho is not None:
+                try:
+                    caminho.touch()
+                except OSError:
+                    pass
+            time.sleep(20.0)
+
     @contextlib.contextmanager
     def _start_lock(self) -> Iterator[None]:
         """Lock por arquivo: garante que so um processo sobe o bridge."""
@@ -198,14 +225,29 @@ class Bridge:
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         deadline = time.monotonic() + 120.0
         handle = None
+        ultimo_health = 0.0
         while True:
             try:
                 handle = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_RDWR)
                 break
             except FileExistsError:
-                # lock orfao (processo morreu): remove depois de um tempo
+                # O lock e criado quando o bridge sobe e NAO e refrescado
+                # depois: um bridge vivo deixa o lock com mtime antigo. Entao
+                # "lock velho" nao quer dizer "bridge morto" -- antes de
+                # tratar o lock como orfao, confirma que o bridge nao
+                # responde. Se responde, reusa: subir um segundo bridge
+                # sobrescreve o state file e as partidas em curso somem.
+                agora = time.monotonic()
+                if agora - ultimo_health > 5.0:
+                    ultimo_health = agora
+                    if self.running():
+                        # bridge vivo: usa o que ja esta no ar
+                        break
                 try:
-                    if time.time() - lock_path.stat().st_mtime > 120.0:
+                    if (
+                        time.time() - lock_path.stat().st_mtime > 120.0
+                        and not self.running()
+                    ):
                         lock_path.unlink(missing_ok=True)
                         continue
                 except OSError:
@@ -221,10 +263,11 @@ class Bridge:
         finally:
             if handle is not None:
                 os.close(handle)
-            try:
-                lock_path.unlink(missing_ok=True)
-            except OSError:
-                pass
+                # so apaga o lock se ele foi tomado por este processo
+                try:
+                    lock_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
     def _start_locked(self, timeout_s: int) -> None:
         """Sobe o bridge (com o lock ja adquirido)."""
@@ -254,6 +297,13 @@ class Bridge:
             stdout=subprocess.DEVNULL,
             stderr=open(self.log_path, "wb"),
         )
+
+        # refresca o lock em background: enquanto este processo segura o
+        # lock, ele nunca fica com mtime antigo (e ninguem o toma como
+        # orfao para subir um segundo bridge).
+        self._lock_path = self.state_path.with_suffix(self.state_path.suffix + ".lock")
+        self._lock_alive = True
+        threading.Thread(target=self._refrescar_lock, daemon=True).start()
 
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
