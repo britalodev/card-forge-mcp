@@ -292,6 +292,12 @@ def main() -> int:
     decks = [resolve_deck(str(DECK_ROOT / AGENTES[n][0])) for n in nomes]
 
     print(f"mesa '{args.mesa}': {', '.join(f'{n} [{AGENTES[n][1]}]' for n in nomes)}")
+    # deixa registrado quais agentes levou o plano do deck no prompt
+    com_plano = [n for n in nomes if PLANOS.get(n)]
+    print(
+        f"  {len(com_plano)}/{len(nomes)} agentes com o plano do deck no prompt" +
+        (f": {', '.join(com_plano)}" if com_plano else "")
+    )
     for nome, d in zip(nomes, decks):
         print(f"  {nome:<8} {d.commander} ({d.total_count} cartas)")
 
