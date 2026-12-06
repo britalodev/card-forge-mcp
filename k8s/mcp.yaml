@@ -46,6 +46,12 @@ spec:
         # não reinicia nada).
         checksum/source: "0"
     spec:
+      # O PVC (local-path) fica preso a um node, então o pod só sobe onde o
+      # volume foi provisionado. Este node foi fixado porque o lab-node-1
+      # (onde estava antes) perdeu energia várias vezes e levou o MCP junto.
+      # Remover quando o StorageClass deixar de ser node-local (recomendação 3).
+      nodeSelector:
+        kubernetes.io/hostname: lab-node-master
       initContainers:
         # 1) dependências Python + código
         - name: install
@@ -54,8 +60,13 @@ spec:
           args:
             - |
               set -e
-              # O emptyDir sobrevive a reinícios do container: só instala uma vez.
-              if [ ! -x /opt/venv/bin/python ]; then
+              # O emptyDir sobrevive a reinícios do container. Não basta checar se o
+              # venv existe: se o pip falhar (ou o node reiniciar no meio da
+              # instalação), o diretório fica para sempre sem o fastmcp e o pod
+              # entra em CrashLoopBackOff sem chance de se recuperar. Testa o
+              # import real e refaz o venv quando faltar.
+              if ! /opt/venv/bin/python -c "import fastmcp" >/dev/null 2>&1; then
+                rm -rf /opt/venv
                 python -m venv /opt/venv
                 /opt/venv/bin/pip install --no-cache-dir \
                   "fastmcp>=4.0" "httpx>=0.27"
@@ -139,7 +150,7 @@ spec:
             - name: CARDFORGE_DOWNLOAD_TIMEOUT_S
               value: "1800"
             - name: CARDFORGE_BRIDGE_JAR_URL
-              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.0/forge-bridge.jar
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.1/forge-bridge.jar
           volumeMounts:
             - name: deps
               mountPath: /opt
@@ -197,7 +208,7 @@ spec:
             - name: CARDFORGE_JAVA_HEADLESS
               value: "true"
             - name: CARDFORGE_BRIDGE_JAR_URL
-              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.0/forge-bridge.jar
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.1/forge-bridge.jar
             - name: LOG_LEVEL
               value: info
           ports:
