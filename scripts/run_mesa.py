@@ -31,6 +31,9 @@ ESTADO = Path(os.environ.get("MESA_ESTADO", Path.home() / ".local" / "share" / "
 PY = sys.executable
 ORQUESTRADOR = RAIZ / "scripts" / "agents_llm_table.py"
 
+sys.path.insert(0, str(RAIZ / "scripts"))
+from agents_table import AGENTES, MESAS  # noqa: E402
+
 
 def _arquivos(nome: str) -> tuple[Path, Path]:
     ESTADO.mkdir(parents=True, exist_ok=True)
@@ -339,15 +342,120 @@ def tabuleiro() -> int:
     return 0
 
 
+def listar() -> int:
+    """Mostra as mesas nomeadas e o pool de decks (do mesas.json)."""
+    print(f"{len(MESAS)} mesas nomeadas:")
+    for nome, ags in MESAS.items():
+        rot = ", ".join(f"{a}[{AGENTES.get(a, ('', '?'))[1]}]" for a in ags)
+        print(f"  {nome:<12} {rot}")
+    por_arq: dict[str, list[str]] = {}
+    for nome, (_pasta, arq) in AGENTES.items():
+        por_arq.setdefault(arq, []).append(nome)
+    print(f"\n{len(AGENTES)} decks, por arquetipo:")
+    for arq in sorted(por_arq):
+        print(f"  {arq:<9} {', '.join(sorted(por_arq[arq]))}")
+    return 0
+
+
+def _combinacoes(n: int, modo: str, seed: int) -> list[list[str]]:
+    """Gera n mesas de 4 decks.
+
+    modo 'arquetipos': um deck de cada arquetipo (a mesa mais informativa --
+    cada um joga do jeito que o deck pede).
+    modo 'misturado': 4 decks quaisquer.
+    """
+    import random
+
+    rng = random.Random(seed)
+    por_arq: dict[str, list[str]] = {}
+    for nome, (_pasta, arq) in AGENTES.items():
+        por_arq.setdefault(arq, []).append(nome)
+    for a in por_arq:
+        por_arq[a].sort()
+        rng.shuffle(por_arq[a])
+
+    combos: list[list[str]] = []
+    if modo == "arquetipos":
+        idx = {a: 0 for a in por_arq}
+        for _ in range(n):
+            mesa: list[str] = []
+            for arq in ("aggro", "tempo", "midrange", "control"):
+                pool = por_arq.get(arq) or []
+                if not pool:
+                    continue
+                mesa.append(pool[idx[arq] % len(pool)])
+                idx[arq] += 1
+            combos.append(mesa)
+    else:
+        pool = sorted(AGENTES)
+        for _ in range(n):
+            embaralhado = list(pool)
+            rng.shuffle(embaralhado)
+            combos.append(embaralhado[:4])
+    return combos
+
+
+def varrer(args: argparse.Namespace) -> int:
+    """Roda N combinacoes de decks, uma depois da outra."""
+    combos = _combinacoes(args.sweep, args.sweep_modo, args.seed)
+    print(f"{len(combos)} variacoes (modo {args.sweep_modo}, seed {args.seed}):")
+    for i, c in enumerate(combos, 1):
+        rot = ", ".join(f"{a}[{AGENTES[a][1]}]" for a in c)
+        print(f"  {i:>2}. {rot}")
+    print()
+    placar: dict[str, int] = {}
+    resultados: list[dict[str, Any]] = []
+    for i, combo in enumerate(combos, 1):
+        nome = f"var{i:02d}"
+        json_path, log_path = _arquivos(nome)
+        print(f"\n{'=' * 70}\nVAR {i}/{len(combos)}: {', '.join(combo)}\n{'=' * 70}", flush=True)
+        cmd = [
+            PY, "-u", str(ORQUESTRADOR),
+            "--decks", *combo,
+            "--games", str(args.games),
+            "--timeout", str(args.timeout),
+            "--log", str(log_path),
+            "--json-saida", str(json_path.with_suffix(".resultado.json")),
+        ]
+        try:
+            subprocess.run(cmd, cwd=str(RAIZ), check=False)  # noqa: S603
+        except KeyboardInterrupt:
+            print("\ninterrompido a pedido")
+            break
+        res = json_path.with_suffix(".resultado.json")
+        if res.exists():
+            try:
+                dados = json.loads(res.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                dados = {}
+            for agente, v in (dados.get("placar") or {}).items():
+                placar[agente] = placar.get(agente, 0) + v
+            resultados.append({"variacao": i, "decks": combo, "placar": dados.get("placar") or {}})
+    print(f"\n{'=' * 70}\nPLACAR ACUMULADO ({len(resultados)} variacoes)\n{'=' * 70}")
+    for agente, v in sorted(placar.items(), key=lambda kv: -kv[1]):
+        print(f"  {agente:<12} {v} vitoria(s)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mesa", default="quatro")
     ap.add_argument("--decks", nargs="+")
+    ap.add_argument("--combinar", nargs="+", help="mesa ad-hoc: 4 decks")
+    ap.add_argument("--sweep", type=int, default=0, help="gera N combinacoes de decks")
+    ap.add_argument(
+        "--sweep-modo",
+        default="arquetipos",
+        choices=["arquetipos", "misturado"],
+        help="um de cada arquetipo (padrao) ou 4 decks quaisquer",
+    )
+    ap.add_argument("--seed", type=int, default=20261206)
     ap.add_argument("--games", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=5400)
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--stop", action="store_true")
     ap.add_argument("--tabuleiro", action="store_true", help="estado ao vivo da mesa")
+    ap.add_argument("--listar", action="store_true", help="mostra mesas e decks")
     ap.add_argument(
         "--wait",
         action="store_true",
@@ -361,6 +469,17 @@ def main() -> int:
         return parar()
     if args.tabuleiro:
         return tabuleiro()
+    if args.listar:
+        return listar()
+    if args.sweep:
+        return varrer(args)
+    if args.combinar:
+        desconhecidos = [n for n in args.combinar if n not in AGENTES]
+        if desconhecidos:
+            print(f"decks desconhecidos: {', '.join(desconhecidos)}")
+            print("use --listar para ver os disponiveis")
+            return 1
+        args.decks = list(args.combinar)
     return iniciar(args)
 
 

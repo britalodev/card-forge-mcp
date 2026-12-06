@@ -13,6 +13,7 @@ motor espera o nosso lado, entao nenhum assento joga com a IA da engine.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from dataclasses import dataclass, field
@@ -26,29 +27,66 @@ from card_forge_mcp.session import answer, close, create, state  # noqa: E402
 
 DECK_ROOT = Path(r"C:\mtg32decks")
 
-#: nome do agente -> (pasta do deck, arquetipo)
-AGENTES: dict[str, tuple[str, str]] = {
+#: Configuracao das mesas (FONTE DA VERDADE). Gerada por
+#: scripts/gera_mesas.py: mapeia nome do agente -> pasta do deck +
+#: arquetipo (o arquetipo entra no prompt do LLM), e nome da mesa -> 4
+#: agentes. Para usar um deck ou uma mesa nova, mexe no mesas.json -- nao
+#: no codigo.
+CONFIG_PATH = Path(__file__).resolve().parents[1] / "mesas.json"
+
+#: nome do agente -> (pasta do deck, arquetipo)   [fallback sem mesas.json]
+AGENTES_PADRAO: dict[str, tuple[str, str]] = {
     "Renata": ("Renata, Called to the Hunt - Mono Green Commander 10", "aggro"),
     "Sin": ("Sin, Spira's Punishment - Sultai Commander 10", "midrange"),
     "Sidar": ("Sidar Jabari of Zhalfir - Esper Commander 10", "tempo"),
     "Kykar": ("Kykar, Zephyr Awakener - Azorius Commander 10", "control"),
-    # Mesa do Vren: controle mono-preto contra tres arquetipos distintos.
     "Vren": ("Vren, the Relentless - Commander 10", "control"),
     "Mishra": ("Mishra, Eminent One - Grixis Commander 10", "midrange"),
     "Omnath": ("Omnath, Locus of the Roil - Temur Commander 10", "midrange"),
-    # Mesa dos 4 arquetipos: aggro / tempo izzet / ramp-token / controle.
     "Obosh": ("Obosh, the Preypiercer - Rakdos Commander 10", "aggro"),
     "Mizzix": ("Mizzix of the Izmagnus - Izzet Commander 10", "tempo"),
     "Tocasia": ("Tocasia, Dig Site Mentor - Bant Commander 10", "midrange"),
     "Sengir": ("Sengir, the Dark Baron - Mono Black Commander 10", "control"),
 }
 
-#: Mesaes nomeadas (para "--mesa N"). Cada mesa e uma lista de agentes.
-MESAS: dict[str, list[str]] = {
+#: Mesaes nomeadas (para "--mesa N").   [fallback sem mesas.json]
+MESAS_PADRAO: dict[str, list[str]] = {
     "vren": ["Vren", "Mishra", "Omnath", "Renata"],
     "original": ["Renata", "Sin", "Sidar", "Kykar"],
     "quatro": ["Obosh", "Mizzix", "Tocasia", "Sengir"],
 }
+
+
+def _carrega_config() -> tuple[dict[str, tuple[str, str]], dict[str, list[str]]]:
+    """Le o mesas.json; sem ele, usa os padroes embutidos."""
+    fallback = (
+        dict(AGENTES_PADRAO),
+        {k: list(v) for k, v in MESAS_PADRAO.items()},
+    )
+    if not CONFIG_PATH.exists():
+        return fallback
+    try:
+        dados = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return fallback
+
+    agentes: dict[str, tuple[str, str]] = {}
+    for nome, spec in (dados.get("decks") or {}).items():
+        if isinstance(spec, str):
+            pasta, arq = spec, "midrange"
+        else:
+            pasta = spec.get("pasta") or nome
+            arq = (spec.get("arquetipo") or "midrange").lower()
+        agentes[nome] = (pasta, arq)
+    if not agentes:
+        return fallback
+
+    mesas = {m: list(ag) for m, ag in (dados.get("mesas") or {}).items()}
+    return agentes, mesas or fallback[1]
+
+
+#: nome do agente -> (pasta do deck, arquetipo)
+AGENTES, MESAS = _carrega_config()
 
 #: cartas de terra / fixas (base de mana)
 TERRAS = (

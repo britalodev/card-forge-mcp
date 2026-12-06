@@ -1,0 +1,218 @@
+{
+  "_comentario": "Fonte da verdade das mesas. 'decks' mapeia nome do agente -> pasta em C:\\mtg32decks + arquetipo (o arquetipo entra no prompt do LLM). 'mesas' mapeia nome da mesa -> 4 agentes.",
+  "decks": {
+    "Obosh": {
+      "pasta": "Obosh, the Preypiercer - Rakdos Commander 10",
+      "arquetipo": "aggro"
+    },
+    "Sarkhan": {
+      "pasta": "Sarkhan the Masterless - Mono Red Commander 10",
+      "arquetipo": "aggro"
+    },
+    "ErthaJo": {
+      "pasta": "Ertha Jo, Frontier Mentor - Boros Commander 10",
+      "arquetipo": "aggro"
+    },
+    "Renata": {
+      "pasta": "Renata, Called to the Hunt - Mono Green Commander 10",
+      "arquetipo": "aggro"
+    },
+    "Mizzix": {
+      "pasta": "Mizzix of the Izmagnus - Izzet Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Kykar": {
+      "pasta": "Kykar, Zephyr Awakener - Azorius Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Narset": {
+      "pasta": "Narset, Jeskai Waymaster - Jeskai Commander 10",
+      "arquetipo": "tempo"
+    },
+    "PowerPack": {
+      "pasta": "Power Pack - Four Color WURG Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Mishra": {
+      "pasta": "Mishra, Eminent One - Grixis Commander 10",
+      "arquetipo": "tempo"
+    },
+    "JanJansen": {
+      "pasta": "Jan Jansen, Chaos Crafter - Mardu Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Clara": {
+      "pasta": "Clara Oswald - Colorless Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Sidar": {
+      "pasta": "Sidar Jabari of Zhalfir - Esper Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Thalia": {
+      "pasta": "Thalia, the Survivor - Mono White Commander 10",
+      "arquetipo": "tempo"
+    },
+    "Sengir": {
+      "pasta": "Sengir, the Dark Baron - Mono Black Commander 10",
+      "arquetipo": "control"
+    },
+    "Vren": {
+      "pasta": "Vren, the Relentless - Commander 10",
+      "arquetipo": "control"
+    },
+    "Tetsuko": {
+      "pasta": "Tetsuko Umezawa, Fugitive - Mono Blue Commander 10",
+      "arquetipo": "control"
+    },
+    "Dina": {
+      "pasta": "Dina, Soul Steeper - Golgari Commander 10",
+      "arquetipo": "control"
+    },
+    "Firja": {
+      "pasta": "Firja, Judge of Valor - Orzhov Commander 10",
+      "arquetipo": "control"
+    },
+    "Oona": {
+      "pasta": "Oona, Queen of the Fae - Dimir Commander 10",
+      "arquetipo": "control"
+    },
+    "Teneb": {
+      "pasta": "Teneb, the Harvester - Three Color WBG Commander 10",
+      "arquetipo": "control"
+    },
+    "Tocasia": {
+      "pasta": "Tocasia, Dig Site Mentor - Bant Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Omnath": {
+      "pasta": "Omnath, Locus of the Roil - Temur Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Raggadragga": {
+      "pasta": "Raggadragga, Goreguts Boss - Gruul Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Samut": {
+      "pasta": "Samut, the Driving Force - Naya Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Tazri": {
+      "pasta": "Tazri, Stalwart Survivor - Five Color Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Yidris": {
+      "pasta": "Yidris, Maelstrom Wielder - Four Color UBRG Commander 10",
+      "arquetipo": "midrange"
+    },
+    "MoonGirl": {
+      "pasta": "Moon Girl and Devil Dinosaur - Simic Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Cadira": {
+      "pasta": "Cadira, Caller of the Small - Selesnya Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Breya": {
+      "pasta": "Breya, Etherium Shaper - Four Color WUBR Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Alela": {
+      "pasta": "Alela, Artful Provocateur - Three Color WUB Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Anafenza": {
+      "pasta": "Anafenza, the Foremost - Three Color WBG Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Disa": {
+      "pasta": "Disa the Restless - Jund Commander 10",
+      "arquetipo": "midrange"
+    },
+    "Sin": {
+      "pasta": "Sin, Spira's Punishment - Sultai Commander 10",
+      "arquetipo": "midrange"
+    }
+  },
+  "mesas": {
+    "quatro": [
+      "Obosh",
+      "Mizzix",
+      "Tocasia",
+      "Sengir"
+    ],
+    "vren": [
+      "Vren",
+      "Mishra",
+      "Omnath",
+      "Renata"
+    ],
+    "original": [
+      "Renata",
+      "Sin",
+      "Sidar",
+      "Kykar"
+    ],
+    "cemiterio": [
+      "Teneb",
+      "Disa",
+      "Sin",
+      "Anafenza"
+    ],
+    "magias": [
+      "Narset",
+      "Mizzix",
+      "Kykar",
+      "PowerPack"
+    ],
+    "terreno": [
+      "Omnath",
+      "Tazri",
+      "Raggadragga",
+      "Samut"
+    ],
+    "artefato": [
+      "Breya",
+      "Clara",
+      "JanJansen",
+      "Mishra"
+    ],
+    "tokens": [
+      "Cadira",
+      "MoonGirl",
+      "Alela",
+      "Renata"
+    ],
+    "dreno": [
+      "Dina",
+      "Firja",
+      "Sengir",
+      "Oona"
+    ],
+    "agressao": [
+      "Obosh",
+      "Sarkhan",
+      "ErthaJo",
+      "Renata"
+    ],
+    "contra": [
+      "Kykar",
+      "Mishra",
+      "Narset",
+      "Yidris"
+    ]
+  },
+  "descricoes": {
+    "quatro": "um de cada arquetipo (aggro / tempo / midrange / controle)",
+    "vren": "controle mono-preto contra tres arquetipos distintos",
+    "original": "a primeira mesa montada (mono green / sultai / esper / azorius)",
+    "cemiterio": "os 4 de cemiterio-como-recurso (Anafenza exila o cemiterio do rival)",
+    "magias": "os 4 que vivem de instantaneas e sorceries",
+    "terreno": "os 4 que fazem terreno do motor",
+    "artefato": "os 4 que produzem artefatos e tokens de artefato",
+    "tokens": "os 4 de matilha de tokens",
+    "dreno": "os 4 que querem a mesa longe deles (vida e dreno)",
+    "agressao": "quatro decks de agressao (espelho de pressao)",
+    "contra": "quatro decks de controle de quatro cores"
+  }
+}
