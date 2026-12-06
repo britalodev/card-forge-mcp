@@ -80,7 +80,7 @@ def modelo_do_jogador() -> tuple[str, str, str]:
 
 
 class ClienteOllama:
-    def __init__(self, timeout: float = 120.0) -> None:
+    def __init__(self, timeout: float = 180.0) -> None:
         self.timeout = timeout
         self.provider, self.modelo, self.base = modelo_do_jogador()
         if not self.base:
@@ -89,13 +89,16 @@ class ClienteOllama:
                 "e provider.<id>.options.baseURL no opencode.json"
             )
         self.ultimo_stop = ""
+        #: o Ollama pode reiniciar e ficar inacessivel por um instante
+        #: (a conexao cai com timeout): espera antes de desistir.
+        self.espera_reconexao = 30.0
 
     def perguntar(
         self,
         prompt: str,
         sistema: str = "",
         max_tokens: int = 400,
-        tentativas: int = 3,
+        tentativas: int = 5,
     ) -> str:
         """Envia o prompt e devolve o texto da resposta."""
         msgs: list[dict[str, Any]] = []
@@ -122,11 +125,12 @@ class ClienteOllama:
                     dados = json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 ultimo = f"HTTP {exc.code}: " + exc.read().decode("utf-8", "replace")[:200]
-                time.sleep(1.5 * (tentativa + 1))
+                time.sleep(2.0 * (tentativa + 1))
                 continue
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                # o Ollama reiniciou / ficou sem responder: espera e tenta de novo
                 ultimo = f"{type(exc).__name__}: {exc}"
-                time.sleep(1.5 * (tentativa + 1))
+                time.sleep(self.espera_reconexao * (tentativa + 1))
                 continue
             escolha = (dados.get("choices") or [{}])[0]
             txt = (escolha.get("message") or {}).get("content") or ""

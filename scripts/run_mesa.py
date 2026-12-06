@@ -44,6 +44,8 @@ def status() -> int:
         return 1
     achou = False
     for f in sorted(ESTADO.glob("mesa-*.json")):
+        if f.name.endswith(".resultado.json"):
+            continue  # e o placar, nao o estado da mesa
         achou = True
         dados = json.loads(f.read_text(encoding="utf-8"))
         pid = dados.get("pid")
@@ -67,17 +69,39 @@ def status() -> int:
 
 
 def _vivo(pid: int | None) -> bool:
+    """O processo existe e ainda roda?
+
+    No Windows, ``os.kill(pid, 0)`` levanta erro mesmo para PID valido --
+    entao a checagem e por lista de processos (tasklist / Get-Process).
+    """
     if not pid:
         return False
     try:
         import psutil  # noqa: PLC0415
+
+        p = psutil.Process(int(pid))
+        return p.is_running() and p.status() != psutil.STATUS_ZOMBIE
     except ImportError:
+        pass
+    except Exception:  # noqa: BLE001
+        return False
+    # sem psutil: consulta o SO
+    if os.name == "nt":
         try:
-            os.kill(int(pid), 0)
-        except OSError:
+            out = subprocess.run(  # noqa: S603
+                ["tasklist", "/FI", f"PID eq {int(pid)}", "/NH"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            ).stdout
+            return str(int(pid)) in out
+        except (OSError, subprocess.SubprocessError):
             return False
-        return True
-    return psutil.pid_exists(int(pid)) and psutil.Process(int(pid)).status() != "zombie"
+    try:
+        os.kill(int(pid), 0)
+    except OSError:
+        return False
+    return True
 
 
 def parar() -> int:
@@ -91,12 +115,22 @@ def parar() -> int:
         pid = dados.get("pid")
         if not pid or not _vivo(pid):
             continue
+        # 1) arquivo de PARADA: o loop do jogo ve na proxima iteracao e sai.
+        # O caminho e o do arquivo de estado (f) + '.parar' -- 'estado' dentro
+        # do JSON e o VALOR ('rodando'), nao o caminho.
+        parar_arq = Path(str(f) + ".parar")
         try:
-            os.kill(int(pid), signal.SIGTERM)
-            print(f"  SIGTERM -> PID {pid} ({dados.get('nome')})")
+            parar_arq.write_text("parar", encoding="utf-8")
+            print(f"  PARADA -> {parar_arq.name} ({dados.get('nome')})")
             parar_algum = True
         except OSError as exc:
-            print(f"  falhou PID {pid}: {exc}")
+            print(f"  falhou ao criar {parar_arq.name}: {exc}")
+        # 2) Sem SIGTERM de proposito: o sinal MATHA o processo antes do
+        # `finally` do orquestrador rodar, e o estado (com o placar do que
+        # deu) nao seria gravado. O arquivo .parar ja faz o loop sair
+        # limido em poucos segundos. Se a mesa nao responder, o SIGTERM
+        # fica como ultimo recurso -- com 10s de espera antes.
+        print(f"  aguardando a mesa encerrar (o arquivo .parar ja foi criado)")
     if not parar_algum:
         print("nenhuma mesa rodando")
         return 1
@@ -184,6 +218,24 @@ def iniciar(args: argparse.Namespace) -> int:
     print()
     print("para parar:  python scripts/run_mesa.py --stop")
     print("para ver   :  python scripts/run_mesa.py --status")
+
+    if args.wait:
+        # espera o fim da partida e imprime o resumo: e o que faz a
+        # notificacao de background trazer o placar junto.
+        print("\naguardando a partida terminar...", flush=True)
+        while _vivo(proc.pid):
+            time.sleep(5)
+        proc.wait()
+        print("\n=== RESUMO FINAL ===")
+        res = json_path.with_suffix(".resultado.json")
+        if res.exists():
+            dados_res = json.loads(res.read_text(encoding="utf-8"))
+            for agente, v in sorted(
+                (dados_res.get("placar") or {}).items(), key=lambda kv: -kv[1]
+            ):
+                print(f"  {agente:<9} {v} vitoria(s)")
+        else:
+            print("  (sem resultado gravado)")
     return 0
 
 
@@ -195,6 +247,11 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=5400)
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--stop", action="store_true")
+    ap.add_argument(
+        "--wait",
+        action="store_true",
+        help="espera a partida terminar e imprime o placar",
+    )
     args = ap.parse_args()
 
     if args.status:

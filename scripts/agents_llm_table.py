@@ -76,6 +76,7 @@ def jogar_partida(
     timeout_s: int,
     log: Path | None,
     partidas: list[dict[str, Any]] | None = None,
+    parar_path: Path | None = None,
 ) -> dict[str, int]:
     """Joga uma partida com um agente LLM por cadeira."""
     s = create(
@@ -100,6 +101,9 @@ def jogar_partida(
     resultado: dict[str, Any] = {}
     try:
         while time.monotonic() - inicio < timeout_s:
+            if _deve_parar(parar_path):
+                print("    parada pedida: encerrando a partida")
+                break
             st = state(sid)
             if not st.get("ok"):
                 break
@@ -211,6 +215,13 @@ def jogar_partida(
     return {venceu: 1} if venceu else {}
 
 
+def _deve_parar(caminho: Path | None) -> bool:
+    """Alguem pediu a parada? (o arquivo existe = parar)"""
+    if caminho is None:
+        return False
+    return caminho.exists()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mesa", choices=sorted(MESAS), default="vren")
@@ -228,6 +239,12 @@ def main() -> int:
 
     signal.signal(signal.SIGTERM, _sair)
 
+    # Arquivo de PARADA: o run_mesa.py --stop cria este arquivo; o loop
+    # do jogo ve e sai (nao depende de sinal, que so chega entre chamadas).
+    parar_path = Path(str(args.estado) + ".parar") if args.estado else None
+    if parar_path and parar_path.exists():
+        parar_path.unlink(missing_ok=True)
+
     nomes = args.decks or MESAS[args.mesa]
     desconhecidos = [n for n in nomes if n not in AGENTES]
     if desconhecidos:
@@ -241,38 +258,50 @@ def main() -> int:
 
     placar: dict[str, int] = {n: 0 for n in nomes}
     partidas: list[dict[str, Any]] = []
-    for g in range(1, args.games + 1):
-        if args.games > 1:
-            print(f"\n{'=' * 70}\nPARTIDA {g}/{args.games}\n{'=' * 70}")
-        antes = dict(placar)
-        for agente, v in jogar_partida(
-            nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None,
-            partidas,
-        ).items():
-            placar[agente] = placar.get(agente, 0) + v
-        partidas.append(
-            {
-                "partida": g,
-                "placar_acumulado": dict(placar),
-                "ganhou_nesta": sorted(
-                    a for a in nomes if placar.get(a, 0) > antes.get(a, 0)
-                ),
-            }
-        )
+    interrompida = False
+    try:
+        for g in range(1, args.games + 1):
+            if args.games > 1:
+                print(f"\n{'=' * 70}\nPARTIDA {g}/{args.games}\n{'=' * 70}")
+            antes = dict(placar)
+            for agente, v in jogar_partida(
+                nomes, decks, args.clock, args.timeout, Path(args.log) if args.log else None,
+                partidas, parar_path,
+            ).items():
+                placar[agente] = placar.get(agente, 0) + v
+            partidas.append(
+                {
+                    "partida": g,
+                    "placar_acumulado": dict(placar),
+                    "ganhou_nesta": sorted(
+                        a for a in nomes if placar.get(a, 0) > antes.get(a, 0)
+                    ),
+                }
+            )
+    except KeyboardInterrupt:
+        interrompida = True
+        print("\ninterrompido a pedido")
+    finally:
+        # grava o estado SEMPRE (fim normal ou parada): e o que o
+        # run_mesa.py --status / --stop leem.
+        if args.estado:
+            est = Path(args.estado)
+            try:
+                dados = json.loads(est.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                dados = {}
+            dados["estado"] = (
+                "interrompida"
+                if interrompida or _deve_parar(parar_path)
+                else "terminado"
+            )
+            dados["fim"] = time.time()
+            dados["placar"] = placar
+            dados["partidas"] = partidas
+            est.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{'=' * 70}\nPLACAR ({args.games} partidas)\n{'=' * 70}")
     for n, v in sorted(placar.items(), key=lambda kv: -kv[1]):
         print(f"  {n:<8} [{AGENTES[n][1]:<8}] {v} vitoria(s)")
-    if args.estado:
-        est = Path(args.estado)
-        try:
-            dados = json.loads(est.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            dados = {}
-        dados["estado"] = "terminado"
-        dados["fim"] = time.time()
-        dados["placar"] = placar
-        dados["partidas"] = partidas
-        est.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.json_saida:
         Path(args.json_saida).write_text(
             json.dumps(
