@@ -291,6 +291,15 @@ class Bridge:
         ]
         log.info("subindo bridge: %s", " ".join(cmd))
         # cwd = diretório de instalação: a engine resolve res/ a partir dele.
+        # rotaciona o log anterior em vez de truncar: o stack trace da
+        # partida que caiu e a evidencia principal e nao pode ser sobrescrito
+        # pelo proximo bridge.
+        try:
+            if self.log_path.exists():
+                self.log_path.replace(self.log_path.with_suffix(".log.1"))
+        except OSError:
+            pass
+
         self._proc = subprocess.Popen(
             cmd,
             cwd=str(self.cfg.install_dir),
@@ -361,7 +370,24 @@ class Bridge:
                     headers={"Authorization": f"Bearer {self._token}"},
                 )
         except httpx.HTTPError as exc:
-            raise BridgeError(f"bridge inacessível: {exc}") from exc
+            # A porta em cache pode estar morta (o bridge foi reiniciado):
+            # relê o state file e tenta de novo com a porta atual.
+            state = self._read_state()
+            if state and int(state["port"]) != self._port:
+                self._port = int(state["port"])
+                self._token = state["token"]
+                url = f"http://127.0.0.1:{self._port}/rpc"
+                try:
+                    with httpx.Client(timeout=timeout) as client:
+                        resp = client.post(
+                            url,
+                            json=payload,
+                            headers={"Authorization": f"Bearer {self._token}"},
+                        )
+                except httpx.HTTPError as exc2:
+                    raise BridgeError(f"bridge inacessível: {exc2}") from exc2
+            else:
+                raise BridgeError(f"bridge inacessível: {exc}") from exc
 
         if resp.status_code != 200:
             raise BridgeError(f"bridge respondeu {resp.status_code}: {resp.text[:500]}")

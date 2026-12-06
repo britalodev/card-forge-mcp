@@ -150,7 +150,7 @@ spec:
             - name: CARDFORGE_DOWNLOAD_TIMEOUT_S
               value: "1800"
             - name: CARDFORGE_BRIDGE_JAR_URL
-              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.2/forge-bridge.jar
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.4/forge-bridge.jar
           volumeMounts:
             - name: deps
               mountPath: /opt
@@ -208,7 +208,7 @@ spec:
             - name: CARDFORGE_JAVA_HEADLESS
               value: "true"
             - name: CARDFORGE_BRIDGE_JAR_URL
-              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.2/forge-bridge.jar
+              value: https://github.com/britalodev/forge-bridge/releases/download/v0.5.4/forge-bridge.jar
             - name: LOG_LEVEL
               value: info
           ports:
